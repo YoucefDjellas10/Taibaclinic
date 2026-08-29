@@ -16,6 +16,7 @@ class ExpenseRecord(models.Model):
                                string='Currency', required=True,
                                default=lambda self: self.env.ref('base.DZD'))
     amount = fields.Monetary(currency_field='currency', string='Amount')
+    employee = fields.Many2one('res.users', string='Employee')
 
     @api.constrains('amount')
     def _check_amount(self):

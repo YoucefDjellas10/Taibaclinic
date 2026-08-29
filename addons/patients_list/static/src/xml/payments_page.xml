@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="patients_list.PaymentsPage" owl="1">
+        <div class="o_payments_page">
+
+            <!-- ═══ HERO ═══════════════════════════════════════════════════ -->
+            <div class="pay_hero">
+                <div class="pay_hero_inner">
+
+                    <!-- Titre + actions -->
+                    <div class="pay_title_block">
+                        <div class="pay_icon">
+                            <i class="fa fa-money"/>
+                        </div>
+                        <div class="pay_title_text">
+                            <p class="pay_clinic_name">Taiba Dental Clinic</p>
+                            <h1 class="pay_title"><t t-esc="labels.title"/></h1>
+                            <p class="pay_subtitle"><t t-esc="periodLabel"/></p>
+                        </div>
+                        <!-- Pills de période -->
+                        <div class="pay_period_row">
+                            <div class="pay_period_pills">
+                                <t t-foreach="periodOptions" t-as="opt" t-key="opt.key">
+                                    <button
+                                        t-attf-class="pay_period_pill {{ state.period === opt.key ? 'active' : '' }}"
+                                        t-on-click="() => this.setPeriod(opt.key)"
+                                    >
+                                        <t t-esc="opt.label"/>
+                                    </button>
+                                </t>
+                            </div>
+                            <button
+                                t-attf-class="pay_filters_toggle {{ hasActiveFilters ? 'has_filters' : '' }}"
+                                t-on-click="toggleFilters"
+                            >
+                                <i class="fa fa-sliders"/>
+                                <span><t t-esc="labels.filters"/></span>
+                                <t t-if="hasActiveFilters">
+                                    <span class="pay_filters_dot"/>
+                                </t>
+                            </button>
+                        </div>
+
+                        <div class="pay_header_actions">
+                            <button class="pay_refresh_btn" t-on-click="refresh" t-att-title="labels.refresh">
+                                <i t-attf-class="fa fa-refresh {{ state.loading ? 'fa-spin' : '' }}"/>
+                            </button>
+                            <button class="pay_new_btn" t-on-click="openNewPayment">
+                                <i class="fa fa-plus"/>
+                                <span><t t-esc="labels.newPayment"/></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Compteurs -->
+                    <div class="pay_counters">
+                        <div class="pay_counter_card pay_counter_total">
+                            <span class="pay_counter_value"><t t-esc="formatMoney(totalAmount)"/></span>
+                            <span class="pay_counter_label"><t t-esc="labels.totalCollected"/></span>
+                        </div>
+                        <div class="pay_counter_card">
+                            <span class="pay_counter_value"><t t-esc="countPayments"/></span>
+                            <span class="pay_counter_label"><t t-esc="labels.payments"/></span>
+                        </div>
+                        <div class="pay_counter_card">
+                            <span class="pay_counter_value"><t t-esc="formatMoney(averageAmount)"/></span>
+                            <span class="pay_counter_label"><t t-esc="labels.average"/></span>
+                        </div>
+                        <div class="pay_counter_card">
+                            <span class="pay_counter_value"><t t-esc="countPatients"/></span>
+                            <span class="pay_counter_label"><t t-esc="labels.patients"/></span>
+                        </div>
+                    </div>
+
+                    <!-- Panneau de filtres -->
+                    <div t-attf-class="pay_filters {{ state.showFilters ? 'open' : '' }}">
+
+                        <div class="pay_filter_group">
+                            <label class="pay_filter_label"><t t-esc="labels.from"/></label>
+                            <input
+                                type="date"
+                                class="pay_filter_input"
+                                t-att-value="state.dateFrom"
+                                t-on-change="onDateFromChange"
+                            />
+                        </div>
+
+                        <div class="pay_filter_group">
+                            <label class="pay_filter_label"><t t-esc="labels.to"/></label>
+                            <input
+                                type="date"
+                                class="pay_filter_input"
+                                t-att-value="state.dateTo"
+                                t-on-change="onDateToChange"
+                            />
+                        </div>
+
+                        <div class="pay_filter_group pay_filter_grow">
+                            <label class="pay_filter_label"><t t-esc="labels.patient"/></label>
+                            <div class="pay_input_icon">
+                                <i class="fa fa-search"/>
+                                <input
+                                    type="text"
+                                    class="pay_filter_input"
+                                    t-att-placeholder="labels.patientPlaceholder"
+                                    t-att-value="state.queryPatient"
+                                    t-on-input="onPatientQueryChange"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="pay_filter_group">
+                            <label class="pay_filter_label"><t t-esc="labels.collectedBy"/></label>
+                            <select class="pay_filter_input" t-on-change="onUserChange">
+                                <option value="all" t-att-selected="state.userId === 'all'"><t t-esc="labels.all"/></option>
+                                <t t-foreach="userOptions" t-as="u" t-key="u.id">
+                                    <option t-att-value="u.id" t-att-selected="state.userId === u.id">
+                                        <t t-esc="u.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+
+                        <div class="pay_filter_group">
+                            <label class="pay_filter_label"><t t-esc="labels.amountMin"/></label>
+                            <input
+                                type="number"
+                                class="pay_filter_input"
+                                placeholder="0"
+                                t-att-value="state.amountMin"
+                                t-on-input="onAmountMinChange"
+                            />
+                        </div>
+
+                        <div class="pay_filter_group">
+                            <label class="pay_filter_label"><t t-esc="labels.amountMax"/></label>
+                            <input
+                                type="number"
+                                class="pay_filter_input"
+                                placeholder="..."
+                                t-att-value="state.amountMax"
+                                t-on-input="onAmountMaxChange"
+                            />
+                        </div>
+
+                        <t t-if="hasActiveFilters">
+                            <button class="pay_reset_btn" t-on-click="resetFilters">
+                                <i class="fa fa-times"/>
+                                <span><t t-esc="labels.reset"/></span>
+                            </button>
+                        </t>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ═══ RÉSULTATS ══════════════════════════════════════════════ -->
+            <div class="pay_results_area">
+
+                <t t-if="state.loading">
+                    <div class="pay_loading">
+                        <div class="pay_loading_spinner">
+                            <i class="fa fa-spinner fa-spin fa-3x"/>
+                        </div>
+                        <p><t t-esc="labels.loading"/></p>
+                    </div>
+                </t>
+
+                <t t-elif="filteredPayments.length === 0">
+                    <div class="pay_no_results">
+                        <div class="pay_no_results_icon">
+                            <i class="fa fa-inbox"/>
+                        </div>
+                        <h3><t t-esc="labels.noResultsTitle"/></h3>
+                        <p>
+                            <t t-esc="labels.noResultsMsg"/>
+                            <strong><t t-esc="periodLabel"/></strong>
+                            <t t-if="hasActiveFilters"> <t t-esc="labels.withFilters"/></t>.
+                        </p>
+                        <t t-if="hasActiveFilters">
+                            <button class="pay_reset_btn" t-on-click="resetFilters">
+                                <i class="fa fa-times"/>
+                                <span><t t-esc="labels.resetFilters"/></span>
+                            </button>
+                        </t>
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <div class="pay_results_header">
+                        <span class="pay_results_count">
+                            <i class="fa fa-check-circle"/>
+                            <t t-esc="filteredPayments.length"/>
+                            <t t-esc="labels.paymentsCount"/>
+                        </span>
+                        <span class="pay_results_total">
+                            <t t-esc="formatMoney(totalAmount)"/>
+                        </span>
+                    </div>
+
+                    <div class="pay_results_grid">
+                        <t t-foreach="filteredPayments" t-as="pay" t-key="pay.id">
+                            <div class="pay_card" t-on-click="() => this.openPayment(pay.id)">
+
+                                <div class="pay_card_avatar">
+                                    <span class="pay_avatar_initials">
+                                        <t t-esc="getInitials(pay.patient ? pay.patient[1] : '')"/>
+                                    </span>
+                                </div>
+
+                                <div class="pay_card_body">
+                                    <div class="pay_card_top">
+                                        <h3
+                                            class="pay_patient_name"
+                                            t-on-click="(ev) => this.openPatient(pay.patient ? pay.patient[0] : 0, ev)"
+                                        >
+                                            <t t-esc="pay.patient ? pay.patient[1] : labels.noPatient"/>
+                                        </h3>
+                                        <span class="pay_ref"><t t-esc="pay.name"/></span>
+                                    </div>
+
+                                    <div class="pay_card_details">
+                                        <span class="pay_detail_item">
+                                            <i class="fa fa-clock-o"/>
+                                            <t t-esc="formatDateTime(pay.create_date)"/>
+                                        </span>
+                                        <span class="pay_detail_item">
+                                            <i class="fa fa-user-o"/>
+                                            <t t-esc="pay.create_uid ? pay.create_uid[1] : '-'"/>
+                                        </span>
+                                        <t t-if="pay.appointment">
+                                            <span class="pay_detail_item">
+                                                <i class="fa fa-stethoscope"/>
+                                                <t t-esc="pay.appointment[1]"/>
+                                            </span>
+                                        </t>
+                                    </div>
+
+                                    <t t-if="pay.note">
+                                        <div class="pay_note">
+                                            <i class="fa fa-sticky-note-o"/>
+                                            <t t-esc="pay.note"/>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <div class="pay_card_amount">
+                                    <t t-esc="formatMoney(pay.amount)"/>
+                                </div>
+
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+            </div>
+        </div>
+    </t>
+</templates>

@@ -253,6 +253,11 @@ msgid "Draft"
 msgstr "Brouillon"
 
 #. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_expense_record__employee
+msgid "Employee"
+msgstr "Employé"
+
+#. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_expense_refuse_wizard_form
 msgid "Enter the reason for refusal..."
 msgstr "Entrez le motif du refus..."

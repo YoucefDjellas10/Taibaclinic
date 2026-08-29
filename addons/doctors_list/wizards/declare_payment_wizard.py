@@ -70,4 +70,5 @@ class DeclarePaymentWizard(models.TransientModel):
             'amount': self.amount_to_pay,
             'Date': fields.Datetime.now(),
             'currency': order.currency_id.id,
+            'lab_order': order.id,
         })

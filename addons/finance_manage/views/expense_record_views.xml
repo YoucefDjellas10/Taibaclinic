@@ -29,6 +29,7 @@
                         </group>
                         <group>
                             <field name="type"/>
+                            <field name="employee" invisible="type != 4"/>
                             <field name="purchase" invisible="not purchase"/>
                             <field name="note" placeholder="Notes..."/>
                         </group>
@@ -56,6 +57,7 @@
                 <field name="name"/>
                 <field name="Date"/>
                 <field name="type"/>
+                <field name="purchase" optional="show"/>
                 <field name="currency" optional="hide"/>
                 <field name="amount"/>
                 <field name="note" optional="hide"/>

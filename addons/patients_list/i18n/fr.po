@@ -17,6 +17,16 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__3j
+msgid "3 times a day"
+msgstr "3 fois par jour"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__4j
+msgid "4 times a day"
+msgstr "4 fois par jour"
+
+#. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
 msgid ""
 "<span style=\"font-size: 10px; color: #94a3b8; margin-left: "
@@ -68,6 +78,11 @@ msgid "Accepted"
 msgstr "Accepté"
 
 #. module: patients_list
+#: model_terms:ir.ui.view,arch_db:patients_list.quotations_prepare_wizard_view_form
+msgid "Add a description..."
+msgstr "Ajouter une description..."
+
+#. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
 msgid "Add Appointment"
 msgstr "Ajouter un rendez-vous"
@@ -100,9 +115,9 @@ msgid "Add Quotation"
 msgstr "Ajouter un devis"
 
 #. module: patients_list
-#: model_terms:ir.ui.view,arch_db:patients_list.quotations_prepare_wizard_view_form
-msgid "Add a description..."
-msgstr "Ajouter une description..."
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__apres_repas
+msgid "after meals"
+msgstr "après les repas"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_record__age
@@ -119,6 +134,12 @@ msgid "Age :"
 msgstr ""
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "All"
+msgstr "Tous"
+
+#. module: patients_list
 #: model:ir.model,name:patients_list.model_patient_attachments
 msgid "All attachments for patients"
 msgstr "Toutes les pièces jointes des patients"
@@ -129,12 +150,32 @@ msgid "Amount"
 msgstr "Montant"
 
 #. module: patients_list
+#: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
+msgid "ans"
+msgstr ""
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__application
+msgid "application(s)"
+msgstr "application(s)"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__zone
+msgid "apply to the affected area"
+msgstr "appliquer sur la zone concernée"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_cancel_wizard__appointment_id
 #: model:ir.model.fields,field_description:patients_list.field_patient_payment__appointment
 #: model:ir.model.fields,field_description:patients_list.field_patient_prescription__appointment_id
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan__appointment
 msgid "Appointment"
 msgstr "Rendez-vous"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_appointment_record
+msgid "Appointment for patients"
+msgstr "Rendez-vous des patients"
 
 #. module: patients_list
 #: model:ir.ui.menu,name:patients_list.appointment_record_sub
@@ -147,15 +188,16 @@ msgid "Appointment Reason"
 msgstr "Motif du rendez-vous"
 
 #. module: patients_list
-#: model:ir.model,name:patients_list.model_appointment_record
-msgid "Appointment for patients"
-msgstr "Rendez-vous des patients"
-
-#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__appointment_ids
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
 msgid "Appointments"
 msgstr "Rendez-vous"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/xml/today_appointments.xml:0
+msgid "appointments"
+msgstr "rendez-vous"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.appointment_record_calendar
@@ -174,11 +216,36 @@ msgid "Approved"
 msgstr "Approuvé"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__bain_bouche
+msgid "as mouthwash"
+msgstr "en bain de bouche"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__besoin
+msgid "as needed"
+msgstr "si besoin"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__coucher
+msgid "at bedtime"
+msgstr "au coucher"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__midi
+msgid "at noon"
+msgstr "à midi"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_details_received_wizard__attachment_ids
 #: model:ir.model.fields,field_description:patients_list.field_patient_attachments__attachment_ids
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
 msgid "Attachments"
 msgstr "Pièces jointes"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_patients__attachment_ids
+msgid "attachments"
+msgstr "pièces jointes"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
@@ -191,6 +258,17 @@ msgid "Aucun médicament prescrit"
 msgstr ""
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Average"
+msgstr "Moyenne"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__pas_alcool
+msgid "avoid alcohol during treatment"
+msgstr "éviter l'alcool pendant le traitement"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__balance
 msgid "Balance"
 msgstr "Solde"
@@ -199,6 +277,11 @@ msgstr "Solde"
 #: model:ir.model.fields,field_description:patients_list.field_appointment_record__balance_payments
 msgid "Balance Payments"
 msgstr "Solde des paiements"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__avant_repas
+msgid "before meals"
+msgstr "avant les repas"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__birthday
@@ -250,6 +333,11 @@ msgid "Cancelled"
 msgstr "Annulé"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__gelule
+msgid "capsule(s)"
+msgstr "gélule(s)"
+
+#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 #: model:ir.model.fields.selection,name:patients_list.selection__appointment_record__reason__cavity
@@ -268,14 +356,14 @@ msgid "Cities"
 msgstr "Villes"
 
 #. module: patients_list
-#: model:ir.model,name:patients_list.model_cities_records
-msgid "Cities Records"
-msgstr "Fiches des villes"
-
-#. module: patients_list
 #: model:ir.actions.act_window,name:patients_list.cities_records_action
 msgid "Cities list"
 msgstr "Liste des villes"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_cities_records
+msgid "Cities Records"
+msgstr "Fiches des villes"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__city
@@ -289,9 +377,28 @@ msgid "Closed"
 msgstr "Fermé"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Collected By"
+msgstr "Encaissé par"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+#: model:ir.actions.client,name:patients_list.action_payments_page
+#: model:ir.ui.menu,name:patients_list.menu_payments_page
+msgid "Collections"
+msgstr "Encaissements"
+
+#. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__patients__patient_type__company
 msgid "Company"
 msgstr "Entreprise"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__jusqu_bout
+msgid "complete the full course of treatment"
+msgstr "poursuivre le traitement jusqu'au bout"
 
 #. module: patients_list
 #. odoo-javascript
@@ -469,6 +576,12 @@ msgid "Currency"
 msgstr "Devise"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Custom"
+msgstr "Personnalisé"
+
+#. module: patients_list
 #: model:ir.ui.menu,name:patients_list.to_day_appointment_record_main
 msgid "Daily Appointment"
 msgstr "Rendez-vous du jour"
@@ -480,6 +593,11 @@ msgstr "Rendez-vous du jour"
 #: model:ir.model.fields,field_description:patients_list.field_quotations_prepare_wizard__quotation_date
 msgid "Date"
 msgstr "Date"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__duration_unit__jour
+msgid "day(s)"
+msgstr "jour(s)"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan_lines__appointment
@@ -603,6 +721,21 @@ msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__pas_croquer
+msgid "do not chew or crush"
+msgstr "ne pas croquer ni écraser"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__pas_depasser
+msgid "do not exceed the prescribed dose"
+msgstr "ne pas dépasser la dose prescrite"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__recracher
+msgid "do not swallow, spit out after use"
+msgstr "ne pas avaler, recracher après usage"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patient_prescription__doctor_name
 msgid "Doctor"
 msgstr "Médecin"
@@ -622,6 +755,16 @@ msgstr "Sur place"
 #: model_terms:ir.ui.view,arch_db:patients_list.prescription_report_template
 msgid "Dosage"
 msgstr "Posologie"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_prescription_line__dose_qty
+msgid "Dose"
+msgstr "Dose"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_prescription_line__dose_unit
+msgid "Dose unit"
+msgstr "Unité de dose"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
@@ -645,11 +788,21 @@ msgid "Draft"
 msgstr "Brouillon"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__goutte
+msgid "drop(s)"
+msgstr "goutte(s)"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_prescription_line__duration
 #: model:ir.model.fields,field_description:patients_list.field_prescription_line__duration_qty
 #: model_terms:ir.ui.view,arch_db:patients_list.prescription_report_template
 msgid "Duration"
 msgstr "Durée"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_prescription_line__duration_unit
+msgid "Duration unit"
+msgstr "Unité de durée"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
@@ -687,6 +840,31 @@ msgid "Enter patient first name, last name or full name..."
 msgstr "Entrez le prénom, nom ou nom complet du patient..."
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__12h
+msgid "every 12 hours"
+msgstr "toutes les 12 heures"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__4h
+msgid "every 4 hours"
+msgstr "toutes les 4 heures"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__48h
+msgid "every 48 hours"
+msgstr "toutes les 48 heures"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__6h
+msgid "every 6 hours"
+msgstr "toutes les 6 heures"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__8h
+msgid "every 8 hours"
+msgstr "toutes les 8 heures"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_quotations__expiration_date
 #: model:ir.model.fields,field_description:patients_list.field_quotations_prepare_wizard__expiration_date
 msgid "Expiration date"
@@ -703,6 +881,12 @@ msgstr "Appel Facebook"
 #: model:ir.model.fields.selection,name:patients_list.selection__contact_stage_wizard__type__facebook_message
 msgid "Facebook Message"
 msgstr "Message Facebook"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Filters"
+msgstr "Filtres"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan__deal_date
@@ -722,6 +906,11 @@ msgid "Follow-up"
 msgstr "Suivi"
 
 #. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_prescription_line__extra_note
+msgid "Free note"
+msgstr "Note libre"
+
+#. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
 msgid "Freq. :"
 msgstr ""
@@ -732,6 +921,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:patients_list.prescription_report_template
 msgid "Frequency"
 msgstr "Fréquence"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "From"
+msgstr "Du"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__name
@@ -804,12 +999,32 @@ msgid "ID"
 msgstr "ID"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__douleur
+msgid "in case of pain"
+msgstr "en cas de douleur"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__soir
+msgid "in the evening"
+msgstr "le soir"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__matin
+msgid "in the morning"
+msgstr "le matin"
+
+#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
 #: model:ir.model.fields.selection,name:patients_list.selection__appointment_record__status__in_progress
 msgid "In Treatment"
 msgstr "En Traitement"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__injection
+msgid "injection(s)"
+msgstr "injection(s)"
 
 #. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__contact_record__type__instagram_call
@@ -822,6 +1037,11 @@ msgstr "Appel Instagram"
 #: model:ir.model.fields.selection,name:patients_list.selection__contact_stage_wizard__type__instagram_message
 msgid "Instagram Message"
 msgstr "Message Instagram"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_prescription_line__instruction
+msgid "Instruction"
+msgstr "Instruction"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_prescription_line__instructions
@@ -839,6 +1059,37 @@ msgstr "Intérêt"
 #: model:ir.ui.menu,name:patients_list.interest_record_sub
 msgid "Interest list"
 msgstr "Liste des intérêts"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_interest_record
+msgid "interest list"
+msgstr "liste des intérêts"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__im
+msgid "intramuscular injection"
+msgstr "injection intramusculaire"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__ui
+msgid "IU"
+msgstr "UI"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__garder_bouche
+msgid "keep in mouth 1 minute before spitting out"
+msgstr "garder en bouche 1 minute avant de recracher"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Last month"
+msgstr "Mois dernier"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_patients__last_name
+msgid "Last name"
+msgstr "Nom"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_cancel_wizard__write_uid
@@ -905,11 +1156,6 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_patients__last_name
-msgid "Last name"
-msgstr "Nom"
-
-#. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__patients__patient_type__lead
 msgid "Lead"
 msgstr "Prospect"
@@ -921,10 +1167,31 @@ msgid "Lines"
 msgstr "Lignes"
 
 #. module: patients_list
+#: model:ir.model,name:patients_list.model_treatment_plan_lines
+msgid "lines plan of patients treatments"
+msgstr "lignes du plan de traitement des patients"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_contact_record
+msgid "list of contacts with patients"
+msgstr "liste des contacts avec les patients"
+
+#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
 msgid "Loading appointments..."
 msgstr "Chargement des rendez-vous..."
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Loading collections..."
+msgstr "Chargement des encaissements..."
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__locale
+msgid "local application"
+msgstr "application locale"
 
 #. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__patients__stage__lost
@@ -933,19 +1200,35 @@ msgid "Lost"
 msgstr "Perdu"
 
 #. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_patients__lost_reason_id
+msgid "lost Reason"
+msgstr "Motif de perte"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_lost_reason_record
+msgid "lost reason record"
+msgstr "fiche de motif de perte"
+
+#. module: patients_list
 #: model:ir.actions.act_window,name:patients_list.lost_reason_record_action
 #: model:ir.ui.menu,name:patients_list.lost_reason_record_sub
 msgid "Lost reasons"
 msgstr "Motifs de perte"
 
 #. module: patients_list
-#: model_terms:ir.ui.view,arch_db:patients_list.prescription_letterhead_template
-msgid "MEDECIN DENTISTE"
-msgstr ""
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Max Amount"
+msgstr "Montant max"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
 msgid "Medecin Consultant :"
+msgstr ""
+
+#. module: patients_list
+#: model_terms:ir.ui.view,arch_db:patients_list.prescription_letterhead_template
+msgid "MEDECIN DENTISTE"
 msgstr ""
 
 #. module: patients_list
@@ -999,9 +1282,35 @@ msgid "Medicines"
 msgstr "Médicaments"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Min Amount"
+msgstr "Montant min"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__mobile
 msgid "Mobile"
 msgstr "Mobile"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_prescription_line__moment
+msgid "Moment"
+msgstr "Moment"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__duration_unit__mois
+msgid "month(s)"
+msgstr "mois"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__matin_soir
+msgid "morning and evening"
+msgstr "matin et soir"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__bain_bouche
+msgid "mouthwash"
+msgstr "bain de bouche"
 
 #. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__patients__gender__mr
@@ -1053,6 +1362,11 @@ msgid "New Appointment"
 msgstr "Nouveau rendez-vous"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__patients__stage__new_beginning
+msgid "New beginning"
+msgstr "Nouveau départ"
+
+#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 #: model:ir.model.fields.selection,name:patients_list.selection__patients__stage__new
@@ -1060,9 +1374,10 @@ msgid "New Lead"
 msgstr "Nouveau Lead"
 
 #. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__patients__stage__new_beginning
-msgid "New beginning"
-msgstr "Nouveau départ"
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "New Payment"
+msgstr "Nouveau paiement"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1090,9 +1405,27 @@ msgstr "Aucun rendez-vous prévu pour"
 
 #. module: patients_list
 #. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "No collections"
+msgstr "Aucun encaissement"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "No patient"
+msgstr "Sans patient"
+
+#. module: patients_list
+#. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 msgid "No patient matches"
 msgstr "Aucun patient ne correspond à"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "No payment for"
+msgstr "Aucun paiement pour"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1122,6 +1455,18 @@ msgstr "Non intéressé"
 #: model:ir.ui.menu,name:patients_list.not_interested_reason_menu_sub
 msgid "Not interested reason"
 msgstr "Motif de désintérêt"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_patients__not_interested_reason
+msgid "not interested Reason"
+msgstr "Motif de désintérêt"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_not_interested_reason
+#: model_terms:ir.ui.view,arch_db:patients_list.not_interested_reason_view_form
+#: model_terms:ir.ui.view,arch_db:patients_list.not_interested_reason_view_list
+msgid "not interested reason"
+msgstr "motif de désintérêt"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_record__note
@@ -1163,10 +1508,30 @@ msgid "N° d'ordre : 1389/19"
 msgstr ""
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__jeun
+msgid "on an empty stomach"
+msgstr "à jeun"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__1j
+msgid "once a day"
+msgstr "1 fois par jour"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__1s
+msgid "once a week"
+msgstr "1 fois par semaine"
+
+#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
 msgid "Open patient file"
 msgstr "Ouvrir le dossier du patient"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__orale
+msgid "oral route"
+msgstr "voie orale"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1221,13 +1586,35 @@ msgstr "Autre"
 #: model:ir.model.fields,field_description:patients_list.field_quotations_prepare_wizard__patient
 #: model:ir.model.fields,field_description:patients_list.field_quotations_prepare_wizard__patient_id
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan__patient
+#: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "Patient"
 msgstr "Patient"
+
+#. module: patients_list
+#: model:ir.actions.act_window,name:patients_list.patient_attachments_list_action
+msgid "Patient attachments"
+msgstr "Pièces jointes du patient"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.quotations_prepare_wizard_view_form
 msgid "Patient Information"
 msgstr "Informations du patient"
+
+#. module: patients_list
+#: model:ir.actions.act_window,name:patients_list.patient_list_action
+msgid "Patient list"
+msgstr "Liste des patients"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Patient name..."
+msgstr "Nom du patient..."
+
+#. module: patients_list
+#: model:ir.actions.act_window,name:patients_list.patient_payment_list_action
+msgid "Patient payment"
+msgstr "Paiement du patient"
 
 #. module: patients_list
 #: model:ir.model,name:patients_list.model_patient_prescription
@@ -1247,23 +1634,9 @@ msgid "Patient Type"
 msgstr "Type de patient"
 
 #. module: patients_list
-#: model:ir.actions.act_window,name:patients_list.patient_attachments_list_action
-msgid "Patient attachments"
-msgstr "Pièces jointes du patient"
-
-#. module: patients_list
-#: model:ir.actions.act_window,name:patients_list.patient_list_action
-msgid "Patient list"
-msgstr "Liste des patients"
-
-#. module: patients_list
-#: model:ir.actions.act_window,name:patients_list.patient_payment_list_action
-msgid "Patient payment"
-msgstr "Paiement du patient"
-
-#. module: patients_list
 #: model:ir.ui.menu,name:patients_list.patient_list_main
 #: model:ir.ui.menu,name:patients_list.patient_list_sub
+#: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "Patients"
 msgstr "Patients"
 
@@ -1278,10 +1651,17 @@ msgid "Payment"
 msgstr "Paiement"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "payment(s)"
+msgstr "paiement(s)"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_record__payment_ids
 #: model:ir.model.fields,field_description:patients_list.field_patients__payment_ids
 #: model_terms:ir.ui.view,arch_db:patients_list.appointment_record_form
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
+#: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "Payments"
 msgstr "Paiements"
 
@@ -1298,11 +1678,21 @@ msgid "Pediatric Dentistry"
 msgstr "Dentisterie pédiatrique"
 
 #. module: patients_list
+#: model_terms:ir.ui.view,arch_db:patients_list.prescription_letterhead_template
+msgid "pendant"
+msgstr ""
+
+#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 #: model:ir.model.fields.selection,name:patients_list.selection__treatment_plan__status__pending
 msgid "Pending"
 msgstr "En attente"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_treatment_plan
+msgid "plan of patients treatments"
+msgstr "plan de traitement des patients"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1406,6 +1796,11 @@ msgid "Quotations"
 msgstr "Devis"
 
 #. module: patients_list
+#: model:ir.model,name:patients_list.model_quotations
+msgid "quotations for patients"
+msgstr "devis pour les patients"
+
+#. module: patients_list
 #: model:ir.actions.act_window,name:patients_list.quotations_list_action
 msgid "Quotations list"
 msgstr "Liste des devis"
@@ -1414,6 +1809,11 @@ msgstr "Liste des devis"
 #: model:ir.actions.act_window,name:patients_list.quotations_treatment_list_action
 msgid "Quotations treatment"
 msgstr "Traitements du devis"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_quotations_treatment
+msgid "quotations Treatment for patients"
+msgstr "traitement du devis pour les patients"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_lost_stage_wizard__lost_reason_id
@@ -1440,6 +1840,7 @@ msgstr "Référence"
 #. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
+#: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "Refresh"
 msgstr "Actualiser"
 
@@ -1471,6 +1872,18 @@ msgid "Resend"
 msgstr "Renvoyer"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+#. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.appointment_record_form
 msgid "Reset to Scheduled"
 msgstr "Réinitialiser à Planifié"
@@ -1478,9 +1891,20 @@ msgstr "Réinitialiser à Planifié"
 #. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
+msgid "result(s) for"
+msgstr "résultat(s) pour"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_search.js:0
 #: model:ir.model.fields.selection,name:patients_list.selection__appointment_record__reason__root_canal
 msgid "Root Canal"
 msgstr "Traitement de canal"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_prescription_line__route
+msgid "Route"
+msgstr "Voie"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.prescription_letterhead_template
@@ -1495,10 +1919,9 @@ msgid "Rue Sakhri Ali - El Eulma 19600 - Tel. 0550 49 42 98"
 msgstr ""
 
 #. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__contact_record__type__sms
-#: model:ir.model.fields.selection,name:patients_list.selection__contact_stage_wizard__type__sms
-msgid "SMS"
-msgstr "SMS"
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__sachet
+msgid "sachet(s)"
+msgstr "sachet(s)"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__salesperson
@@ -1526,15 +1949,15 @@ msgid "Search"
 msgstr "Rechercher"
 
 #. module: patients_list
-#: model:ir.ui.menu,name:patients_list.menu_patient_search
-msgid "Search Patient"
-msgstr "Rechercher un patient"
-
-#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 msgid "Search by first name, last name or full name"
 msgstr "Rechercher par prénom, nom ou nom complet"
+
+#. module: patients_list
+#: model:ir.ui.menu,name:patients_list.menu_patient_search
+msgid "Search Patient"
+msgstr "Rechercher un patient"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1553,10 +1976,26 @@ msgid "Signature du médecin"
 msgstr ""
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__unique
+msgid "single dose"
+msgstr "dose unique"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__contact_record__type__sms
+#: model:ir.model.fields.selection,name:patients_list.selection__contact_stage_wizard__type__sms
+msgid "SMS"
+msgstr "SMS"
+
+#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
 msgid "Soon"
 msgstr "Bientôt"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__espacer
+msgid "space doses at least 4 hours apart"
+msgstr "espacer les prises d'au moins 4 heures"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__stage
@@ -1578,6 +2017,31 @@ msgid "Status"
 msgstr "Statut"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__sublinguale
+msgid "sublingual route"
+msgstr "voie sublinguale"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__suppositoire
+msgid "suppository(ies)"
+msgstr "suppositoire(s)"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__eau
+msgid "swallow with a large glass of water"
+msgstr "avaler avec un grand verre d'eau"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__cas
+msgid "tablespoon(s)"
+msgstr "cuillère(s) à soupe"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__comprime
+msgid "tablet(s)"
+msgstr "comprimé(s)"
+
+#. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.prescription_letterhead_template
 msgid "TAIBA DENTAL CLINIC"
 msgstr ""
@@ -1597,12 +2061,32 @@ msgid ""
 msgstr ""
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__estomac_plein
+msgid "take with food (full stomach)"
+msgstr "prendre au cours d'un repas (estomac plein)"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__cac
+msgid "teaspoon(s)"
+msgstr "cuillère(s) à café"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment__teeth
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment_wizard__teeth
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan_lines__teeth
 #: model:ir.ui.menu,name:patients_list.teeth_list_sub
 msgid "Teeth"
 msgstr "Dents"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_teeth
+msgid "teeth"
+msgstr "dents"
+
+#. module: patients_list
+#: model:ir.actions.act_window,name:patients_list.teeth_list_action
+msgid "Teeth list"
+msgstr "Liste des dents"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1612,9 +2096,16 @@ msgid "Teeth Whitening"
 msgstr "Blanchiment dentaire"
 
 #. module: patients_list
-#: model:ir.actions.act_window,name:patients_list.teeth_list_action
-msgid "Teeth list"
-msgstr "Liste des dents"
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "This month"
+msgstr "Ce mois-ci"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "This week"
+msgstr "Cette semaine"
 
 #. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__contact_record__type__tiktok_call
@@ -1630,7 +2121,14 @@ msgstr "Message TikTok"
 
 #. module: patients_list
 #. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "To"
+msgstr "Au"
+
+#. module: patients_list
+#. odoo-javascript
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
+#: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "Today"
 msgstr "Aujourd'hui"
 
@@ -1645,6 +2143,11 @@ msgstr "Rendez-vous du jour"
 #: model:ir.model.fields.selection,name:patients_list.selection__appointment_record__reason__extraction
 msgid "Tooth Extraction"
 msgstr "Extraction dentaire"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_teeth__name
+msgid "tooth number"
+msgstr "numéro de dent"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1663,6 +2166,17 @@ msgid "Total"
 msgstr "Total"
 
 #. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_patients__app_total
+msgid "Total appointments"
+msgstr "Total des rendez-vous"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "Total Collected"
+msgstr "Total encaissé"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__deal_total
 msgid "Total Deals"
 msgstr "Total des affaires"
@@ -1674,23 +2188,11 @@ msgid "Total Payments"
 msgstr "Total des paiements"
 
 #. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_patients__app_total
-msgid "Total appointments"
-msgstr "Total des rendez-vous"
-
-#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment__treatment
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment_wizard__treatment
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan_lines__treatment
 msgid "Treatment"
 msgstr "Traitement"
-
-#. module: patients_list
-#. odoo-javascript
-#: code:addons/patients_list/static/src/js/patient_search.js:0
-#: model:ir.model.fields.selection,name:patients_list.selection__appointment_record__reason__treatment_plan
-msgid "Treatment Plan / Quote"
-msgstr "Plan de traitement / Devis"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan_lines__treatment_date
@@ -1708,6 +2210,13 @@ msgid "Treatment plan"
 msgstr "Plan de traitement"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_search.js:0
+#: model:ir.model.fields.selection,name:patients_list.selection__appointment_record__reason__treatment_plan
+msgid "Treatment Plan / Quote"
+msgstr "Plan de traitement / Devis"
+
+#. module: patients_list
 #: model:ir.actions.act_window,name:patients_list.treatment_plan_lines_list_action
 msgid "Treatment plan lines"
 msgstr "Lignes du plan de traitement"
@@ -1722,6 +2231,11 @@ msgid "Treatments"
 msgstr "Traitements"
 
 #. module: patients_list
+#: model:ir.model,name:patients_list.model_treatments
+msgid "treatments"
+msgstr "traitements"
+
+#. module: patients_list
 #: model:ir.actions.act_window,name:patients_list.treatments_list_action
 msgid "Treatments list"
 msgstr "Liste des traitements"
@@ -1730,6 +2244,11 @@ msgstr "Liste des traitements"
 #: model:ir.actions.act_window,name:patients_list.treatment_plan_list_action
 msgid "Treatments plan list"
 msgstr "Liste des plans de traitement"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__2j
+msgid "twice a day"
+msgstr "2 fois par jour"
 
 #. module: patients_list
 #. odoo-javascript
@@ -1756,6 +2275,11 @@ msgid "Waiting details"
 msgstr "En attente de détails"
 
 #. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__duration_unit__semaine
+msgid "week(s)"
+msgstr "semaine(s)"
+
+#. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__contact_record__type__whatsapp_call
 #: model:ir.model.fields.selection,name:patients_list.selection__contact_stage_wizard__type__whatsapp_call
 msgid "Whatsapp call"
@@ -1766,6 +2290,27 @@ msgstr "Appel WhatsApp"
 #: model:ir.model.fields.selection,name:patients_list.selection__contact_stage_wizard__type__whatsapp_message
 msgid "Whatsapp message"
 msgstr "Message WhatsApp"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__pendant_repas
+msgid "with meals"
+msgstr "pendant les repas"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/payments_page.js:0
+msgid "with the applied filters"
+msgstr "avec les filtres appliqués"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_quotations_prepare_wizard
+msgid "wizard quotations for patients"
+msgstr "assistant de devis pour les patients"
+
+#. module: patients_list
+#: model:ir.model,name:patients_list.model_quotations_treatment_wizard
+msgid "wizard quotations Treatment for patients"
+msgstr "assistant de traitement du devis pour les patients"
 
 #. module: patients_list
 #: model:ir.model,name:patients_list.model_appointment_cancel_wizard
@@ -1805,110 +2350,6 @@ msgid "X-Ray / Scan"
 msgstr "Radiographie / Scanner"
 
 #. module: patients_list
-#: model_terms:ir.ui.view,arch_db:patients_list.report_prescription_template
-msgid "ans"
-msgstr ""
-
-#. module: patients_list
-#. odoo-javascript
-#: code:addons/patients_list/static/src/xml/today_appointments.xml:0
-msgid "appointments"
-msgstr "rendez-vous"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_patients__attachment_ids
-msgid "attachments"
-msgstr "pièces jointes"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_interest_record
-msgid "interest list"
-msgstr "liste des intérêts"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_treatment_plan_lines
-msgid "lines plan of patients treatments"
-msgstr "lignes du plan de traitement des patients"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_contact_record
-msgid "list of contacts with patients"
-msgstr "liste des contacts avec les patients"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_patients__lost_reason_id
-msgid "lost Reason"
-msgstr "Motif de perte"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_lost_reason_record
-msgid "lost reason record"
-msgstr "fiche de motif de perte"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_patients__not_interested_reason
-msgid "not interested Reason"
-msgstr "Motif de désintérêt"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_not_interested_reason
-#: model_terms:ir.ui.view,arch_db:patients_list.not_interested_reason_view_form
-#: model_terms:ir.ui.view,arch_db:patients_list.not_interested_reason_view_list
-msgid "not interested reason"
-msgstr "motif de désintérêt"
-
-#. module: patients_list
-#: model_terms:ir.ui.view,arch_db:patients_list.prescription_letterhead_template
-msgid "pendant"
-msgstr ""
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_treatment_plan
-msgid "plan of patients treatments"
-msgstr "plan de traitement des patients"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_quotations_treatment
-msgid "quotations Treatment for patients"
-msgstr "traitement du devis pour les patients"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_quotations
-msgid "quotations for patients"
-msgstr "devis pour les patients"
-
-#. module: patients_list
-#. odoo-javascript
-#: code:addons/patients_list/static/src/js/patient_search.js:0
-msgid "result(s) for"
-msgstr "résultat(s) pour"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_teeth
-msgid "teeth"
-msgstr "dents"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_teeth__name
-msgid "tooth number"
-msgstr "numéro de dent"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_treatments
-msgid "treatments"
-msgstr "traitements"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_quotations_treatment_wizard
-msgid "wizard quotations Treatment for patients"
-msgstr "assistant de traitement du devis pour les patients"
-
-#. module: patients_list
-#: model:ir.model,name:patients_list.model_quotations_prepare_wizard
-msgid "wizard quotations for patients"
-msgstr "assistant de devis pour les patients"
-
-#. module: patients_list
 #. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
@@ -1944,293 +2385,3 @@ msgstr "🖨️ Imprimer (Entête Taiba)"
 #: model_terms:ir.ui.view,arch_db:patients_list.view_prescription_form
 msgid "🖨️ Imprimer l'ordonnance"
 msgstr "🖨️ Imprimer l'ordonnance"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_prescription_line__dose_qty
-msgid "Dose"
-msgstr "Dose"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_prescription_line__dose_unit
-msgid "Dose unit"
-msgstr "Unité de dose"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_prescription_line__moment
-msgid "Moment"
-msgstr "Moment"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_prescription_line__duration_unit
-msgid "Duration unit"
-msgstr "Unité de durée"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_prescription_line__route
-msgid "Route"
-msgstr "Voie"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_prescription_line__instruction
-msgid "Instruction"
-msgstr "Instruction"
-
-#. module: patients_list
-#: model:ir.model.fields,field_description:patients_list.field_prescription_line__extra_note
-msgid "Free note"
-msgstr "Note libre"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__comprime
-msgid "tablet(s)"
-msgstr "comprimé(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__gelule
-msgid "capsule(s)"
-msgstr "gélule(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__sachet
-msgid "sachet(s)"
-msgstr "sachet(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__goutte
-msgid "drop(s)"
-msgstr "goutte(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__cac
-msgid "teaspoon(s)"
-msgstr "cuillère(s) à café"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__cas
-msgid "tablespoon(s)"
-msgstr "cuillère(s) à soupe"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__application
-msgid "application(s)"
-msgstr "application(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__bain_bouche
-msgid "mouthwash"
-msgstr "bain de bouche"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__injection
-msgid "injection(s)"
-msgstr "injection(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__suppositoire
-msgid "suppository(ies)"
-msgstr "suppositoire(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__ui
-msgid "IU"
-msgstr "UI"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__1j
-msgid "once a day"
-msgstr "1 fois par jour"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__2j
-msgid "twice a day"
-msgstr "2 fois par jour"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__3j
-msgid "3 times a day"
-msgstr "3 fois par jour"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__4j
-msgid "4 times a day"
-msgstr "4 fois par jour"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__4h
-msgid "every 4 hours"
-msgstr "toutes les 4 heures"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__6h
-msgid "every 6 hours"
-msgstr "toutes les 6 heures"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__8h
-msgid "every 8 hours"
-msgstr "toutes les 8 heures"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__12h
-msgid "every 12 hours"
-msgstr "toutes les 12 heures"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__48h
-msgid "every 48 hours"
-msgstr "toutes les 48 heures"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__1s
-msgid "once a week"
-msgstr "1 fois par semaine"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__unique
-msgid "single dose"
-msgstr "dose unique"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__besoin
-msgid "as needed"
-msgstr "si besoin"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__douleur
-msgid "in case of pain"
-msgstr "en cas de douleur"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__avant_repas
-msgid "before meals"
-msgstr "avant les repas"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__pendant_repas
-msgid "with meals"
-msgstr "pendant les repas"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__apres_repas
-msgid "after meals"
-msgstr "après les repas"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__matin
-msgid "in the morning"
-msgstr "le matin"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__midi
-msgid "at noon"
-msgstr "à midi"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__soir
-msgid "in the evening"
-msgstr "le soir"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__matin_soir
-msgid "morning and evening"
-msgstr "matin et soir"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__coucher
-msgid "at bedtime"
-msgstr "au coucher"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__moment__jeun
-msgid "on an empty stomach"
-msgstr "à jeun"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__duration_unit__jour
-msgid "day(s)"
-msgstr "jour(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__duration_unit__semaine
-msgid "week(s)"
-msgstr "semaine(s)"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__duration_unit__mois
-msgid "month(s)"
-msgstr "mois"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__orale
-msgid "oral route"
-msgstr "voie orale"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__locale
-msgid "local application"
-msgstr "application locale"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__bain_bouche
-msgid "as mouthwash"
-msgstr "en bain de bouche"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__sublinguale
-msgid "sublingual route"
-msgstr "voie sublinguale"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__im
-msgid "intramuscular injection"
-msgstr "injection intramusculaire"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__eau
-msgid "swallow with a large glass of water"
-msgstr "avaler avec un grand verre d'eau"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__pas_croquer
-msgid "do not chew or crush"
-msgstr "ne pas croquer ni écraser"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__recracher
-msgid "do not swallow, spit out after use"
-msgstr "ne pas avaler, recracher après usage"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__garder_bouche
-msgid "keep in mouth 1 minute before spitting out"
-msgstr "garder en bouche 1 minute avant de recracher"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__zone
-msgid "apply to the affected area"
-msgstr "appliquer sur la zone concernée"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__pas_alcool
-msgid "avoid alcohol during treatment"
-msgstr "éviter l'alcool pendant le traitement"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__pas_depasser
-msgid "do not exceed the prescribed dose"
-msgstr "ne pas dépasser la dose prescrite"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__espacer
-msgid "space doses at least 4 hours apart"
-msgstr "espacer les prises d'au moins 4 heures"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__jusqu_bout
-msgid "complete the full course of treatment"
-msgstr "poursuivre le traitement jusqu'au bout"
-
-#. module: patients_list
-#: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__estomac_plein
-msgid "take with food (full stomach)"
-msgstr "prendre au cours d'un repas (estomac plein)"

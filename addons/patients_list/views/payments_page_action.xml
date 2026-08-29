@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_payments_page" model="ir.actions.client">
+        <field name="name">Collections</field>
+        <field name="tag">patients_list.payments_page_action</field>
+    </record>
+
+    <menuitem
+        id="menu_payments_page"
+        name="Collections"
+        parent="finance_manage.finance_menu"
+        action="action_payments_page"
+        sequence="240"
+        groups="access_rights.group_admin,access_rights.group_ceo"
+    />
+
+</odoo>

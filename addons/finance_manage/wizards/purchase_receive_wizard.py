@@ -15,17 +15,13 @@ class PurchaseReceiveWizard(models.TransientModel):
                                   default=lambda self: self.env.ref('base.DZD'))
 
     def _create_expense(self, amount):
-        expense_type = self.env['expense.type.record'].search(
-            [('name', '=', 'Purchase')], limit=1
-        )
-        if expense_type:
-            self.env['expense.record'].create({
-                'type': expense_type.id if expense_type else False,
-                'amount': amount,
-                'currency': self.currency_id.id,
-                'purchase': self.order_id.id,
-                'note': f"Auto-generated from {self.order_id.name}",
-            })
+        self.env['expense.record'].create({
+            'type': 2,
+            'amount': amount,
+            'currency': self.currency_id.id,
+            'purchase': self.order_id.id,
+            'note': f"Auto-generated from {self.order_id.name}",
+        })
 
     def action_confirm(self):
         self.ensure_one()

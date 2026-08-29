@@ -1,0 +1,24 @@
+<odoo>
+    <!-- Show the lab order that generated the expense -->
+    <record id="expense_record_form_inherit_lab_order" model="ir.ui.view">
+        <field name="name">expense.record.form.inherit.lab.order</field>
+        <field name="model">expense.record</field>
+        <field name="inherit_id" ref="finance_manage.expense_record_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="lab_order" invisible="not lab_order"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="expense_record_list_inherit_lab_order" model="ir.ui.view">
+        <field name="name">expense.record.list.inherit.lab.order</field>
+        <field name="model">expense.record</field>
+        <field name="inherit_id" ref="finance_manage.expense_record_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="lab_order" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

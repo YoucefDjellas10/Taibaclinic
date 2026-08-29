@@ -365,3 +365,9 @@ class AppointmentInherit(models.Model):
                 'default_doctor_id': self.doctor.id if self.doctor else False,
             },
         }
+
+
+class ExpenseRecordInherit(models.Model):
+    _inherit = 'expense.record'
+
+    lab_order = fields.Many2one('dental.lab.order', string='Lab Order')

@@ -57,7 +57,7 @@ msgstr ""
 #. module: home
 #: model:ir.model.fields,field_description:home.field_photo_model__photo_field
 msgid "Photo"
-msgstr ""
+msgstr "صورة"
 
 #. module: home
 #: model:ir.model,name:home.model_photo_model

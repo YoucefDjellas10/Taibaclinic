@@ -711,6 +711,7 @@ msgstr ""
 #. module: doctors_list
 #: model:ir.actions.report,name:doctors_list.action_report_dental_lab_order
 #: model:ir.model.fields,field_description:doctors_list.field_adjustment_stage_wizard__order_id
+#: model:ir.model.fields,field_description:doctors_list.field_expense_record__lab_order
 #: model:ir.model.fields,field_description:doctors_list.field_send_order_wizard__order_id
 #: model_terms:ir.ui.view,arch_db:doctors_list.dental_lab_order_view_form
 msgid "Lab Order"

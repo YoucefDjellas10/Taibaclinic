@@ -1,0 +1,498 @@
+/* ===================================================
+   Taiba Dental Clinic - Page Encaissements
+   Style aligne sur patient_search.scss
+   =================================================== */
+
+.o_payments_page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: auto !important;
+    overflow-y: auto !important;
+    background: #eef2f7;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------
+   HERO
+   --------------------------------------------------- */
+.pay_hero {
+    background: linear-gradient(135deg, #0d6e8a 0%, #0a4f6b 60%, #073d54 100%);
+    padding: 14px 14px 24px;
+    position: relative;
+    overflow: hidden;
+    /* Sans ceci, le conteneur flex comprime le bandeau des que la liste
+       s'allonge, et overflow:hidden rogne compteurs et filtres. */
+    flex-shrink: 0;
+}
+
+.pay_hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 50%;
+}
+
+.pay_hero_inner {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---- Titre ---- */
+.pay_title_block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.pay_icon {
+    width: 42px; height: 42px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; color: #fff;
+    flex-shrink: 0;
+}
+
+.pay_title_text { flex: 1; min-width: 0; }
+
+.pay_clinic_name {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 4px;
+}
+
+.pay_title {
+    margin: 0;
+    font-size: 20px; font-weight: 700;
+    color: #fff; letter-spacing: -0.3px;
+}
+
+.pay_subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.pay_header_actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.pay_refresh_btn {
+    height: 38px; width: 38px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #fff; font-size: 15px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+.pay_refresh_btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+.pay_new_btn {
+    height: 38px; padding: 0 16px;
+    background: #28a745; color: #fff;
+    border: none; border-radius: 12px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap; font-family: inherit; flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(40, 167, 69, 0.4);
+    transition: background 0.2s, transform 0.1s;
+}
+.pay_new_btn:hover { background: #218838; transform: translateY(-1px); }
+.pay_new_btn:active { transform: translateY(0); }
+
+/* ---- Compteurs ---- */
+.pay_counters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.pay_counter_card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.pay_counter_value {
+    font-size: 17px; font-weight: 700; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.pay_counter_label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.pay_counter_total {
+    background: rgba(40, 167, 69, 0.22);
+    border-color: rgba(40, 167, 69, 0.45);
+}
+.pay_counter_total .pay_counter_value { color: #b6f5c6; }
+
+/* ---- Pills de periode (dans la ligne de titre) ---- */
+.pay_period_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* mobile : passe sur sa propre ligne sous le titre */
+    flex: 1 1 100%;
+    order: 2;
+}
+
+.pay_period_pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex: 1;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+}
+.pay_period_pills::-webkit-scrollbar { display: none; }
+
+.pay_period_pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    font-family: inherit;
+    transition: background 0.15s, color 0.15s;
+}
+.pay_period_pill:hover { background: rgba(255, 255, 255, 0.2); }
+.pay_period_pill.active {
+    background: #fff;
+    color: #0a4f6b;
+    border-color: #fff;
+}
+
+.pay_filters_toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 7px;
+    font-family: inherit; flex-shrink: 0;
+    position: relative;
+}
+.pay_filters_toggle:hover { background: rgba(255, 255, 255, 0.2); }
+.pay_filters_toggle.has_filters { border-color: #7ecde8; }
+
+.pay_filters_dot {
+    width: 7px; height: 7px;
+    background: #ffc107;
+    border-radius: 50%;
+}
+
+/* ---- Panneau de filtres ---- */
+.pay_filters {
+    display: none;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+}
+.pay_filters.open { display: flex; }
+
+.pay_filter_group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 130px;
+    flex: 1 1 130px;
+}
+.pay_filter_grow { flex: 2 1 200px; }
+
+.pay_filter_label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    color: #6b7a90;
+    margin: 0;
+}
+
+.pay_filter_input {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #dce8f0;
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #1e2d3d;
+    background: #fff;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pay_filter_input:focus {
+    border-color: #0d6e8a;
+    box-shadow: 0 0 0 3px rgba(126, 205, 232, 0.25);
+}
+
+.pay_input_icon { position: relative; }
+.pay_input_icon .fa {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: #0d6e8a;
+    font-size: 13px;
+    pointer-events: none;
+}
+.pay_input_icon .pay_filter_input { padding-left: 34px; }
+
+.pay_reset_btn {
+    height: 34px;
+    padding: 0 16px;
+    background: #fef0f0;
+    color: #e05252;
+    border: 1px solid #f8d7da;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 7px;
+    font-family: inherit;
+    transition: background 0.15s;
+}
+.pay_reset_btn:hover { background: #fadcdc; }
+
+/* ---------------------------------------------------
+   ZONE RESULTATS
+   --------------------------------------------------- */
+.pay_results_area {
+    max-width: 820px;
+    margin: -20px auto 0;
+    padding: 0 16px 30px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.pay_loading,
+.pay_no_results {
+    text-align: center;
+    padding: 50px 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+    color: #6b7a90;
+}
+.pay_loading_spinner { color: #0d6e8a; margin-bottom: 16px; }
+.pay_no_results_icon { font-size: 52px; color: #c8d6e0; margin-bottom: 18px; }
+.pay_no_results h3 { font-size: 20px; font-weight: 700; color: #1e2d3d; margin: 0 0 10px; }
+.pay_no_results p { color: #6b7a90; margin: 6px 0 16px; font-size: 15px; }
+.pay_no_results .pay_reset_btn { margin: 0 auto; }
+
+/* Header resultats */
+.pay_results_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 4px 12px;
+    flex-wrap: wrap;
+}
+.pay_results_count {
+    font-size: 14px; color: #5a7080;
+    display: flex; align-items: center; gap: 8px;
+}
+.pay_results_count .fa-check-circle { color: #28a745; }
+.pay_results_total {
+    font-size: 16px; font-weight: 700; color: #0d6e8a;
+}
+
+/* Grille */
+.pay_results_grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Carte paiement */
+.pay_card {
+    background: #fff;
+    border: 1px solid #dce8f0;
+    border-left: 4px solid #28a745;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.pay_card:hover {
+    border-color: #0d6e8a;
+    border-left-color: #28a745;
+    box-shadow: 0 4px 18px rgba(13, 110, 138, 0.12);
+    transform: translateY(-2px);
+}
+
+.pay_card_avatar {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, #0d6e8a, #073d54);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.pay_avatar_initials {
+    color: #fff; font-weight: 700;
+    font-size: 14px; letter-spacing: 0.5px;
+}
+
+.pay_card_body { flex: 1; min-width: 0; }
+
+.pay_card_top {
+    display: flex; align-items: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 6px;
+}
+
+.pay_patient_name {
+    font-size: 15px; font-weight: 700;
+    color: #0d2233; margin: 0;
+    cursor: pointer;
+}
+.pay_patient_name:hover { color: #0d6e8a; text-decoration: underline; }
+
+.pay_ref {
+    font-size: 11px; font-weight: 600;
+    color: #6b7a90; background: #eef2f7;
+    padding: 2px 8px; border-radius: 20px;
+}
+
+.pay_card_details { display: flex; flex-wrap: wrap; gap: 12px; }
+.pay_detail_item {
+    display: flex; align-items: center;
+    gap: 5px; font-size: 13px; color: #6b7a90;
+    min-width: 0;
+}
+.pay_detail_item .fa { font-size: 11px; color: #0d6e8a; flex-shrink: 0; }
+
+.pay_note {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 5px 10px;
+    background: #fffbe6;
+    border-left: 3px solid #ffc107;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #7a6320;
+}
+.pay_note .fa { margin-top: 2px; flex-shrink: 0; }
+
+.pay_card_amount {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e7e34;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* ---------------------------------------------------
+   MOBILE (par defaut ci-dessus) -> ajustements etroits
+   --------------------------------------------------- */
+@media (max-width: 560px) {
+    .pay_title_block { gap: 10px; }
+    .pay_icon { width: 44px; height: 44px; font-size: 20px; border-radius: 13px; }
+    .pay_title { font-size: 20px; }
+
+    .pay_header_actions {
+        width: 100%;
+        order: 3;
+    }
+    .pay_new_btn { flex: 1; justify-content: center; }
+
+    .pay_card {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .pay_card_amount {
+        width: 100%;
+        text-align: left;
+        padding-left: 60px;
+        margin-top: 4px;
+        font-size: 18px;
+    }
+    .pay_results_header { padding: 14px 4px 10px; }
+}
+
+/* ---------------------------------------------------
+   TABLETTE / DESKTOP
+   --------------------------------------------------- */
+@media (min-width: 641px) {
+    .pay_hero { padding: 18px 40px 26px; }
+    .pay_hero_inner { max-width: 1100px; }
+
+    .pay_title { font-size: 21px; }
+    .pay_icon { width: 46px; height: 46px; font-size: 21px; }
+
+    /* Titre, periodes et actions tiennent sur une seule ligne */
+    .pay_title_text { flex: 0 0 auto; }
+    .pay_period_row {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+        order: 0;
+    }
+    .pay_period_pills { flex: 0 1 auto; }
+
+    .pay_counters {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    .pay_counter_card { padding: 10px 16px; }
+    .pay_counter_value { font-size: 19px; }
+
+    /* Sur grand ecran les filtres restent visibles en permanence */
+    .pay_filters { display: flex; }
+    .pay_filters_toggle { display: none; }
+
+    .pay_results_area {
+        max-width: 1100px;
+        padding: 0 40px 50px;
+    }
+
+    .pay_card { padding: 18px 22px; }
+    .pay_card_avatar { width: 52px; height: 52px; border-radius: 14px; }
+    .pay_avatar_initials { font-size: 16px; }
+    .pay_patient_name { font-size: 16px; }
+    .pay_detail_item { font-size: 14px; }
+    .pay_card_amount { font-size: 19px; }
+
+    .pay_loading,
+    .pay_no_results { padding: 70px 40px; }
+}
+
+@media (min-width: 1200px) {
+    .pay_hero_inner,
+    .pay_results_area { max-width: 1400px; }
+}
