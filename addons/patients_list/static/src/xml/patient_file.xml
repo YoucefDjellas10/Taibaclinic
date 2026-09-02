@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="patients_list.PatientFilePage" owl="1">
+        <div class="o_patient_file_page">
+
+            <t t-if="state.loading">
+                <div class="pf_hero">
+                    <div class="pf_hero_inner">
+                        <div class="pf_topline">
+                            <img class="pf_logo" src="/patients_list/static/src/img/logo.png" alt=""/>
+                            <div class="pf_clinic_text">
+                                <div class="pf_clinic_name"><t t-esc="labels.clinicName"/></div>
+                                <div class="pf_clinic_sub"><t t-esc="labels.patientFile"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pf_body">
+                    <div class="pf_placeholder">
+                        <i class="fa fa-spinner fa-spin fa-3x"/>
+                        <p><t t-esc="labels.loading"/></p>
+                    </div>
+                </div>
+            </t>
+
+            <t t-elif="!state.patient">
+                <div class="pf_body">
+                    <div class="pf_placeholder">
+                        <i class="fa fa-user-times fa-3x"/>
+                        <p><t t-esc="labels.notFound"/></p>
+                        <button class="pf_btn pf_btn_ghost" t-on-click="backToSearch">
+                            <i class="fa fa-arrow-left"/>
+                            <span><t t-esc="labels.backToSearch"/></span>
+                        </button>
+                    </div>
+                </div>
+            </t>
+
+            <t t-else="">
+
+                <!-- ═══ EN-TETE CLINIQUE + PATIENT ═════════════════════════ -->
+                <div class="pf_hero">
+                    <div class="pf_hero_inner">
+
+                        <div class="pf_hero_grid">
+                        <div class="pf_hero_left">
+
+                        <!-- Tout l'en-tete sur une seule ligne -->
+                        <div class="pf_topline">
+                            <img class="pf_logo" src="/patients_list/static/src/img/logo.png" alt=""/>
+                            <div class="pf_clinic_text">
+                                <div class="pf_clinic_name"><t t-esc="labels.clinicName"/></div>
+                                <div class="pf_clinic_sub"><t t-esc="labels.patientFile"/></div>
+                            </div>
+
+                            <span class="pf_divider"/>
+
+                            <div class="pf_avatar">
+                                <span><t t-esc="getInitials(state.patient.name)"/></span>
+                            </div>
+                            <div class="pf_patient_main">
+                                <h1 class="pf_patient_name"><t t-esc="state.patient.name"/></h1>
+                                <div class="pf_patient_meta">
+                                    <span class="pf_meta_item">
+                                        <span class="pf_meta_label"><t t-esc="labels.lastName"/></span>
+                                        <span class="pf_meta_value"><t t-esc="state.patient.last_name or '-'"/></span>
+                                    </span>
+                                    <span class="pf_meta_item">
+                                        <span class="pf_meta_label"><t t-esc="labels.firstName"/></span>
+                                        <span class="pf_meta_value"><t t-esc="state.patient.first_name or '-'"/></span>
+                                    </span>
+                                    <span class="pf_meta_item">
+                                        <span class="pf_meta_label"><t t-esc="labels.age"/></span>
+                                        <span class="pf_meta_value"><t t-esc="state.patient.age or '-'"/></span>
+                                    </span>
+                                    <span class="pf_meta_item">
+                                        <span class="pf_meta_label"><t t-esc="labels.mobile"/></span>
+                                        <span class="pf_meta_value"><t t-esc="state.patient.mobile or '-'"/></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pf_actions">
+                            <button class="pf_btn pf_btn_contact" t-on-click="onAddContact">
+                                <i class="fa fa-phone"/>
+                                <span><t t-esc="labels.addContact"/></span>
+                            </button>
+                            <button class="pf_btn pf_btn_attachment" t-on-click="onAddAttachment">
+                                <i class="fa fa-paperclip"/>
+                                <span><t t-esc="labels.addAttachment"/></span>
+                            </button>
+                            <button class="pf_btn pf_btn_appointment" t-on-click="onAddAppointment">
+                                <i class="fa fa-calendar-plus-o"/>
+                                <span><t t-esc="labels.addAppointment"/></span>
+                            </button>
+                            <button class="pf_btn pf_btn_payment" t-on-click="onAddPayment">
+                                <i class="fa fa-money"/>
+                                <span><t t-esc="labels.addPayment"/></span>
+                            </button>
+                        </div>
+
+                        </div><!-- /pf_hero_left -->
+
+                        <!-- Totaux, dans le bandeau, a droite -->
+                        <div class="pf_totals">
+                            <div class="pf_total_card">
+                                <span class="pf_total_label"><t t-esc="labels.total"/></span>
+                                <span class="pf_total_value"><t t-esc="formatMoney(totalAmount)"/></span>
+                            </div>
+                            <div class="pf_total_card pf_total_paid">
+                                <span class="pf_total_label"><t t-esc="labels.totalPaid"/></span>
+                                <span class="pf_total_value"><t t-esc="formatMoney(totalPaid)"/></span>
+                            </div>
+                            <div class="pf_total_card pf_total_debt">
+                                <span class="pf_total_label"><t t-esc="labels.totalDebt"/></span>
+                                <span class="pf_total_value"><t t-esc="formatMoney(totalDebt)"/></span>
+                            </div>
+                        </div>
+
+                        <div class="pf_side_actions">
+                            <button class="pf_back_btn" t-on-click="backToSearch" t-att-title="labels.backToSearch">
+                                <i class="fa fa-arrow-left"/>
+                            </button>
+                            <button class="pf_print_btn" t-on-click="onPrint" t-att-title="labels.printFile">
+                                <i class="fa fa-file-pdf-o"/>
+                            </button>
+                        </div>
+
+                        </div><!-- /pf_hero_grid -->
+                    </div>
+                </div>
+
+                <!-- ═══ CORPS ══════════════════════════════════════════════ -->
+                <div class="pf_body">
+
+                    <t t-if="state.appointments.length === 0">
+                        <div class="pf_placeholder">
+                            <i class="fa fa-calendar-o fa-3x"/>
+                            <h3><t t-esc="labels.noAppointment"/></h3>
+                            <p><t t-esc="labels.noAppointmentMsg"/></p>
+                            <button class="pf_btn pf_btn_appointment" t-on-click="onAddAppointment">
+                                <i class="fa fa-calendar-plus-o"/>
+                                <span><t t-esc="labels.addAppointment"/></span>
+                            </button>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <!-- En-tete de colonnes (desktop) -->
+                        <div class="pf_table_head">
+                            <span class="pf_col_date"><t t-esc="labels.appointmentDate"/></span>
+                            <span class="pf_col_treat"><t t-esc="labels.treatment"/></span>
+                            <span class="pf_col_price"><t t-esc="labels.price"/></span>
+                            <span class="pf_col_paid"><t t-esc="labels.paid"/></span>
+                            <span class="pf_col_debt"><t t-esc="labels.debt"/></span>
+                        </div>
+
+                        <div class="pf_appointments">
+                            <t t-foreach="state.appointments" t-as="apt" t-key="apt.id">
+                                <div class="pf_apt_card">
+
+                                    <!-- Colonne date : cliquable -->
+                                    <div class="pf_apt_date"
+                                         t-on-click="() => this.openAppointment(apt.id)"
+                                         t-att-title="labels.openRecord">
+                                        <span class="pf_date_value"><t t-esc="formatDate(apt.date)"/></span>
+                                        <span t-attf-class="pf_status_badge {{ statusClass(apt.status) }}">
+                                            <t t-esc="statusLabel(apt.status)"/>
+                                        </span>
+                                        <span class="pf_apt_ref"><t t-esc="apt.name"/></span>
+                                        <span class="pf_apt_open"><i class="fa fa-external-link"/></span>
+                                    </div>
+
+                                    <!-- Traitements -->
+                                    <div class="pf_apt_lines">
+                                        <t t-if="apt.lines.length === 0">
+                                            <div class="pf_line pf_line_empty">
+                                                <span class="pf_line_name"><t t-esc="labels.noTreatment"/></span>
+                                                <span class="pf_line_price">-</span>
+                                            </div>
+                                        </t>
+                                        <t t-foreach="apt.lines" t-as="line" t-key="line.id">
+                                            <div class="pf_line">
+                                                <span class="pf_line_name">
+                                                    <t t-esc="line.treatment ? line.treatment[1] : '-'"/>
+                                                    <t t-if="line.quantity > 1">
+                                                        <span class="pf_line_qty">x<t t-esc="line.quantity"/></span>
+                                                    </t>
+                                                </span>
+                                                <span class="pf_line_price"><t t-esc="formatMoney(line.total)"/></span>
+                                            </div>
+                                        </t>
+                                        <div class="pf_line pf_line_total">
+                                            <span class="pf_line_name"><t t-esc="labels.subtotal"/></span>
+                                            <span class="pf_line_price"><t t-esc="formatMoney(apt.net_total)"/></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Verse -->
+                                    <div class="pf_apt_paid">
+                                        <span class="pf_cell_label"><t t-esc="labels.paid"/></span>
+                                        <span class="pf_cell_value"><t t-esc="formatMoney(apt.total_payments)"/></span>
+                                    </div>
+
+                                    <!-- Dette -->
+                                    <div class="pf_apt_debt">
+                                        <span class="pf_cell_label"><t t-esc="labels.debt"/></span>
+                                        <span t-attf-class="pf_cell_value {{ apt.balance_payments > 0 ? 'pf_debt_open' : 'pf_debt_clear' }}">
+                                            <t t-esc="formatMoney(apt.balance_payments)"/>
+                                        </span>
+                                    </div>
+
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+
+                </div>
+            </t>
+
+        </div>
+    </t>
+</templates>

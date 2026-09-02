@@ -6,6 +6,18 @@
             <t t-foreach="docs" t-as="o">
                 <t t-set="base_url" t-value="env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
 
+                <!-- Entete variable selon le type d'ordonnance porte par le medecin.
+                     type2 : praticiens et telephone differents. Tout autre valeur
+                     (type1 ou vide) garde l'entete d'origine. -->
+                <t t-set="is_type2" t-value="o.type == 'type2'"/>
+                <t t-set="doc_left_name" t-value="'Dr.AGGOUNE B' if is_type2 else 'Dr.Haddad I Ep LEKHCHINE'"/>
+                <t t-set="doc_left_title" t-value="'CHIRURGIEN DENTISTE' if is_type2 else 'MEDECIN DENTISTE'"/>
+                <t t-set="doc_left_order" t-value="'463/19' if is_type2 else '1163/19'"/>
+                <t t-set="doc_right_name" t-value="'Dr.METATLA W' if is_type2 else 'Dr.BRAFTA F'"/>
+                <t t-set="doc_right_title" t-value="'MEDECIN DENTISTE'"/>
+                <t t-set="doc_right_order" t-value="'1485/19' if is_type2 else '1389/19'"/>
+                <t t-set="footer_phone" t-value="'036 77 66 20 / 05 50 49 42 98' if is_type2 else '05 61 75 23 09 / 05 50 49 42 98'"/>
+
                 <style t-out="'@font-face { font-family: Pristina; src: url(' + base_url + '/patients_list/static/fonts/PRISTINA.TTF); } @font-face { font-family: Times New Roman; src: url(' + base_url + '/patients_list/static/fonts/times.ttf); }'"/>
                 <div class="page" style="font-family: Arial, Helvetica, sans-serif; color:#1a1a1a; position:relative; padding-bottom:110px;">
 
@@ -26,17 +38,17 @@
                     <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:12pt; margin-bottom:10pt;">
                         <tr>
                             <td style="width:34%; vertical-align:top; text-align:center; white-space:nowrap;">
-                                <div style="font-weight:bold; font-size:12pt;">Dr.Haddad I Ep LEKHCHINE</div>
-                                <div style="font-size:11.5pt;">MEDECIN DENTISTE</div>
-                                <div style="font-size:11.5pt;">N&#176; d'ordre : 1163/19</div>
+                                <div style="font-weight:bold; font-size:12pt;"><t t-esc="doc_left_name"/></div>
+                                <div style="font-size:11.5pt;"><t t-esc="doc_left_title"/></div>
+                                <div style="font-size:11.5pt;">N&#176; d'ordre : <t t-esc="doc_left_order"/></div>
                             </td>
                             <td style="width:32%; text-align:center; vertical-align:top;">
                                 <img t-attf-src="#{base_url}/patients_list/static/src/img/specialites_ar.png" style="height:55pt;"/>
                             </td>
                             <td style="width:34%; text-align:center; vertical-align:top; white-space:nowrap;">
-                                <div style="font-weight:bold; font-size:12pt;">Dr.BRAFTA F</div>
-                                <div style="font-size:11.5pt;">MEDECIN DENTISTE</div>
-                                <div style="font-size:11.5pt;">N&#176; d'ordre : 1389/19</div>
+                                <div style="font-weight:bold; font-size:12pt;"><t t-esc="doc_right_name"/></div>
+                                <div style="font-size:11.5pt;"><t t-esc="doc_right_title"/></div>
+                                <div style="font-size:11.5pt;">N&#176; d'ordre : <t t-esc="doc_right_order"/></div>
                             </td>
                         </tr>
                     </table>
@@ -117,7 +129,7 @@
                         </div>
                         <div style="text-align:center; border-top:1pt solid #7D60A0; padding-top:5pt; margin-top:12pt;">
                             <div style="font-size:13pt; font-family:Arial, Helvetica, sans-serif;">Rue Guerguite Mabrouk Goutali EL-EULMA</div>
-                            <div style="font-family:'Times New Roman', Georgia, serif; font-size:14pt;">05 61 75 23 09 / 05 50 49 42 98</div>
+                            <div style="font-family:'Times New Roman', Georgia, serif; font-size:14pt;"><t t-esc="footer_phone"/></div>
                         </div>
                     </div>
 

@@ -12,6 +12,10 @@ class Prescription(models.Model):
     appointment_id = fields.Many2one('appointment.record', string="Appointment", required=True)
     doctor_name = fields.Char(string="Doctor")
     date = fields.Date(string="Date", default=fields.Date.today)
+    type = fields.Selection([
+        ('type1', 'Type 1'),
+        ('type2', 'Type 2'),
+    ], string="Type")
     ordre_number = fields.Char(string="N° d'ordre", copy=False, readonly=True)
 
     line_ids = fields.One2many('prescription.line', 'prescription_id', string="Medications")

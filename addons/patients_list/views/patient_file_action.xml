@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Fiche patient ouverte depuis la recherche patient.
+         Aucun menu : l'action recoit l'id du patient via ses params. -->
+    <record id="action_patient_file" model="ir.actions.client">
+        <field name="name">Patient File</field>
+        <field name="tag">patients_list.patient_file_action</field>
+    </record>
+
+</odoo>

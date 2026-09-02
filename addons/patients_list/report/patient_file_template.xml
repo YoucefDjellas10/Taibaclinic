@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="patient_file_template">
+        <t t-call="web.html_container">
+            <t t-set="base_url" t-value="env['ir.config_parameter'].sudo().get_param('web.base.url')"/>
+
+            <!-- Pied repete sur chaque page : wkhtmltopdf le recoit via son option footer-html -->
+            <div class="footer">
+                <div style="border-top:1pt solid #7D60A0; padding-top:3pt; overflow:hidden;
+                            font-family: Arial, Helvetica, sans-serif;">
+                    <!-- wkhtmltopdf remplace ces deux spans par le numero de page
+                         et le nombre total (Odoo rend le pied avec subst active). -->
+                    <span style="float:right; font-size:8pt; color:#888; padding-top:5pt; white-space:nowrap;">
+                        Page <span class="page"/> / <span class="topage"/>
+                    </span>
+                    <div style="text-align:center;">
+                        <div style="font-size:9pt;">Rue Guerguite Mabrouk Goutali EL-EULMA</div>
+                        <div style="font-family:'Times New Roman', Georgia, serif; font-size:10pt;">05 61 75 23 09 / 05 50 49 42 98</div>
+                    </div>
+                </div>
+            </div>
+
+            <t t-foreach="docs" t-as="o">
+                <!-- Rendez-vous du plus recent au plus ancien + totaux -->
+                <t t-set="appointments" t-value="o.appointment_ids.sorted(key=lambda a: a.date or '', reverse=True)"/>
+                <t t-set="grand_total" t-value="sum(appointments.mapped('net_total'))"/>
+                <t t-set="grand_paid" t-value="sum(appointments.mapped('total_payments'))"/>
+                <t t-set="grand_debt" t-value="grand_total - grand_paid"/>
+                <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': o.currency}"/>
+                <t t-set="cell" t-value="'padding:5pt 8pt; border:0.7pt solid #cfe9e4;'"/>
+
+                <style t-out="'@font-face { font-family: Times New Roman; src: url(' + base_url + '/patients_list/static/fonts/times.ttf); }'"/>
+
+                <div class="article" style="font-family: Arial, Helvetica, sans-serif; color:#222; font-size:9.5pt;">
+
+                    <style>
+                        .pf-main { border:0 none !important; border-collapse:collapse !important; width:100%; }
+                        .pf-plain { border:0 none !important; background:none !important; }
+                    </style>
+
+                    <!-- Une seule table, sans imbrication : le thead est repete par
+                         wkhtmltopdf en haut de chaque page ET sa hauteur y est
+                         reservee. Avec des tables imbriquees, elle ne l'etait pas,
+                         d'ou l'en-tete qui recouvrait le tableau en page 2. -->
+                    <table class="pf-main" style="table-layout:fixed;">
+                        <colgroup>
+                            <col style="width:17%;"/>
+                            <col style="width:41%;"/>
+                            <col style="width:14%;"/>
+                            <col style="width:14%;"/>
+                            <col style="width:14%;"/>
+                        </colgroup>
+
+                        <thead class="pf-plain">
+
+                            <!-- 1. En-tete clinique. En flux (float, pas de position
+                                    absolue) sinon wkhtmltopdf ne reserve pas sa hauteur. -->
+                            <tr class="pf-plain">
+                                <td class="pf-plain" colspan="5" style="padding:0;">
+                                    <div style="overflow:hidden; padding-bottom:4pt; border-bottom:1.2pt solid #4F81BD;">
+                                        <img t-attf-src="#{base_url}/patients_list/static/src/img/logo.png"
+                                             style="float:right; height:54pt;"/>
+                                        <div style="text-align:center; padding-top:2pt;">
+                                            <div style="font-family:'Times New Roman', Georgia, serif; font-size:18pt; color:#000; line-height:1.15;">TAIBA DENTAL CLINIC</div>
+                                            <div style="margin-top:2pt;">
+                                                <img t-attf-src="#{base_url}/patients_list/static/src/img/subtitle_ar.png" style="height:16pt;"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- 2. Titre, identite et synthese. Le padding du bas
+                                    menage l'espace demande avant le tableau. -->
+                            <tr class="pf-plain">
+                                <td class="pf-plain" colspan="5" style="padding:10pt 0 15pt 0;">
+
+                                    <div style="margin-bottom:10pt; overflow:hidden;">
+                                        <span style="float:left; font-size:13.5pt; font-weight:bold; letter-spacing:2px; white-space:nowrap;">FICHE PATIENT</span>
+                                        <span style="float:right; font-size:9pt; color:#888; padding-top:4pt; white-space:nowrap;">
+                                            Edite le <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                                        </span>
+                                    </div>
+
+                                    <t t-set="lbl" t-value="'display:inline-block; width:62pt; font-size:9pt; color:#8a8f95; letter-spacing:0.6px;'"/>
+                                    <t t-set="val" t-value="'font-size:10.5pt; font-weight:bold;'"/>
+                                    <div style="margin-bottom:12pt; overflow:hidden;">
+                                        <div style="float:left; width:50%; padding:2pt 0;">
+                                            <span t-attf-style="#{lbl}">Nom</span>
+                                            <span t-attf-style="#{val}"><span t-field="o.last_name"/></span>
+                                        </div>
+                                        <div style="float:left; width:50%; padding:2pt 0;">
+                                            <span t-attf-style="#{lbl}">Prenom</span>
+                                            <span t-attf-style="#{val}"><span t-field="o.first_name"/></span>
+                                        </div>
+                                        <div style="float:left; width:50%; padding:2pt 0;">
+                                            <span t-attf-style="#{lbl}">Age</span>
+                                            <span t-attf-style="#{val}"><span t-field="o.age"/></span>
+                                        </div>
+                                        <div style="float:left; width:50%; padding:2pt 0;">
+                                            <span t-attf-style="#{lbl}">Mobile</span>
+                                            <span t-attf-style="#{val}"><span t-field="o.mobile"/></span>
+                                        </div>
+                                    </div>
+
+                                    <t t-set="box" t-value="'float:left; width:32%; padding:8pt 10pt; box-sizing:border-box; border-radius:4pt;'"/>
+                                    <div style="overflow:hidden;">
+                                        <div t-attf-style="#{box} background:#f4f5f7; margin-right:2%;">
+                                            <div style="font-size:8.5pt; font-weight:bold; letter-spacing:0.8px; color:#777;">TOTAL</div>
+                                            <div style="font-size:13pt; font-weight:bold; margin-top:3pt;">
+                                                <span t-esc="grand_total" t-options="money"/>
+                                            </div>
+                                        </div>
+                                        <div t-attf-style="#{box} background:#e9f6ee; margin-right:2%;">
+                                            <div style="font-size:8.5pt; font-weight:bold; letter-spacing:0.8px; color:#5b8a6c;">TOTAL PAYE</div>
+                                            <div style="font-size:13pt; font-weight:bold; color:#1e7e34; margin-top:3pt;">
+                                                <span t-esc="grand_paid" t-options="money"/>
+                                            </div>
+                                        </div>
+                                        <div t-attf-style="#{box} background:#fbeceb;">
+                                            <div style="font-size:8.5pt; font-weight:bold; letter-spacing:0.8px; color:#a5706b;">TOTAL DETTE</div>
+                                            <div style="font-size:13pt; font-weight:bold; color:#c0392b; margin-top:3pt;">
+                                                <span t-esc="grand_debt" t-options="money"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+
+                            <!-- 3. En-tete de colonnes, repete lui aussi sur chaque page -->
+                            <tr>
+                                <th style="padding:5pt 8pt; background:#dff3f0; color:#0f6f66; border:0.7pt solid #a7d9d1; font-size:8.5pt; font-weight:bold; letter-spacing:0.6px; text-align:left; border-radius:4pt 0 0 0;">DATE</th>
+                                <th style="padding:5pt 8pt; background:#dff3f0; color:#0f6f66; border:0.7pt solid #a7d9d1; font-size:8.5pt; font-weight:bold; letter-spacing:0.6px; text-align:left;">TRAITEMENT</th>
+                                <th style="padding:5pt 8pt; background:#dff3f0; color:#0f6f66; border:0.7pt solid #a7d9d1; font-size:8.5pt; font-weight:bold; letter-spacing:0.6px; text-align:right;">PRIX</th>
+                                <th style="padding:5pt 8pt; background:#dff3f0; color:#0f6f66; border:0.7pt solid #a7d9d1; font-size:8.5pt; font-weight:bold; letter-spacing:0.6px; text-align:right;">VERSE</th>
+                                <th style="padding:5pt 8pt; background:#dff3f0; color:#0f6f66; border:0.7pt solid #a7d9d1; font-size:8.5pt; font-weight:bold; letter-spacing:0.6px; text-align:right; border-radius:0 4pt 0 0;">DETTE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-foreach="appointments" t-as="apt">
+                                <t t-set="lines" t-value="apt.lines_ids"/>
+                                <t t-set="show_subtotal" t-value="len(lines) &gt; 1"/>
+                                <t t-set="span" t-value="max(len(lines), 1) + (1 if show_subtotal else 0)"/>
+
+                                <tr style="page-break-inside:avoid;">
+                                    <td t-att-rowspan="span"
+                                        t-attf-style="#{cell} vertical-align:middle; #{'border-radius:0 0 0 4pt;' if apt_last else ''}">
+                                        <div style="font-weight:bold; font-size:10pt;">
+                                            <span t-esc="apt.date.strftime('%d/%m/%Y') if apt.date else '-'"/>
+                                        </div>
+                                        <div style="font-size:7.5pt; color:#888; margin-top:1pt;"><span t-field="apt.name"/></div>
+                                    </td>
+
+                                    <t t-if="lines">
+                                        <td t-attf-style="#{cell}">
+                                            <span t-field="lines[0].treatment.name"/>
+                                            <t t-if="lines[0].quantity &gt; 1">
+                                                <span style="color:#888; font-size:8.5pt;"> x<span t-field="lines[0].quantity"/></span>
+                                            </t>
+                                        </td>
+                                        <td t-attf-style="#{cell} text-align:right;">
+                                            <span t-esc="lines[0].total" t-options="money"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td t-attf-style="#{cell} color:#aaa; font-style:italic;">Aucun traitement</td>
+                                        <td t-attf-style="#{cell} text-align:right; color:#aaa;">&#8212;</td>
+                                    </t>
+
+                                    <td t-att-rowspan="span"
+                                        t-attf-style="#{cell} vertical-align:middle; text-align:right; font-weight:bold;">
+                                        <span t-esc="apt.total_payments" t-options="money"/>
+                                    </td>
+                                    <td t-att-rowspan="span"
+                                        t-attf-style="#{cell} vertical-align:middle; text-align:right; font-weight:bold; color:#c0392b; #{'border-radius:0 0 4pt 0;' if apt_last else ''}">
+                                        <span t-esc="apt.balance_payments" t-options="money"/>
+                                    </td>
+                                </tr>
+
+                                <t t-foreach="lines[1:]" t-as="line">
+                                    <tr style="page-break-inside:avoid;">
+                                        <td t-attf-style="#{cell}">
+                                            <span t-field="line.treatment.name"/>
+                                            <t t-if="line.quantity &gt; 1">
+                                                <span style="color:#888; font-size:8.5pt;"> x<span t-field="line.quantity"/></span>
+                                            </t>
+                                        </td>
+                                        <td t-attf-style="#{cell} text-align:right;">
+                                            <span t-esc="line.total" t-options="money"/>
+                                        </td>
+                                    </tr>
+                                </t>
+
+                                <t t-if="show_subtotal">
+                                    <tr style="page-break-inside:avoid;">
+                                        <td t-attf-style="#{cell} background:#f4f5f7; font-size:8.5pt; color:#555;">Sous-total</td>
+                                        <td t-attf-style="#{cell} background:#f4f5f7; text-align:right; font-weight:bold;">
+                                            <span t-esc="apt.net_total" t-options="money"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+
+                            <t t-if="not appointments">
+                                <tr>
+                                    <td colspan="5" style="padding:14pt; border:0.7pt solid #cfe9e4; text-align:center; color:#aaa; font-style:italic;">
+                                        Aucun rendez-vous enregistre
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

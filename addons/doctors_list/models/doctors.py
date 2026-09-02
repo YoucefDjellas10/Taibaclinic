@@ -20,6 +20,10 @@ class Doctors(models.Model):
     nd_mobile = fields.Char(string='2nd Mobile')
     treatments_lines = fields.One2many('treatment.plan.lines', 'doctor', string='Treatments')
     percentage = fields.Integer(string='Percentage %')
+    type = fields.Selection([
+        ('type1', 'Dr. Haddad & Dr. BRAFTA'),
+        ('type2', 'Dr. AGGOUNE & Dr. METATLA'),
+    ], string='Prescription Type', default='type1', required=True)
 
     @api.depends('birthday')
     def _compute_age(self):
@@ -229,6 +233,8 @@ class PrescriptionInherit(models.Model):
 
     doctor = fields.Many2one('doctors', string="Doctor", required=True)
     appointment_id = fields.Many2one('appointment.record', string="Appointment", required=True)
+    # Le type d'ordonnance est porte par le medecin : ici on ne fait que le refleter.
+    type = fields.Selection(related='doctor.type', string="Type", store=True, readonly=True)
 
     @api.onchange('appointment_id')
     def _onchange_appointment_id_doctor(self):

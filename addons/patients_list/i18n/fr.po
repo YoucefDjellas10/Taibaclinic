@@ -84,16 +84,19 @@ msgstr "Ajouter une description..."
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Add Appointment"
 msgstr "Ajouter un rendez-vous"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Add Attachment"
 msgstr "Ajouter une pièce jointe"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Add Contact"
 msgstr "Ajouter un contact"
 
@@ -106,6 +109,7 @@ msgstr "Ajouter une affaire"
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.appointment_record_form
 #: model_terms:ir.ui.view,arch_db:patients_list.patients_form
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Add Payment"
 msgstr "Ajouter un paiement"
 
@@ -125,6 +129,7 @@ msgstr "après les repas"
 #: model:ir.model.fields,field_description:patients_list.field_quotations__age
 #: model:ir.model.fields,field_description:patients_list.field_quotations_prepare_wizard__age
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan__age
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Age"
 msgstr "Âge"
 
@@ -171,6 +176,12 @@ msgstr "appliquer sur la zone concernée"
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan__appointment
 msgid "Appointment"
 msgstr "Rendez-vous"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Appointment Date"
+msgstr "Date du rendez-vous"
 
 #. module: patients_list
 #: model:ir.model,name:patients_list.model_appointment_record
@@ -267,6 +278,12 @@ msgstr "Moyenne"
 #: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__instruction__pas_alcool
 msgid "avoid alcohol during treatment"
 msgstr "éviter l'alcool pendant le traitement"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Back to search"
+msgstr "Retour à la recherche"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__balance
@@ -621,6 +638,12 @@ msgstr "Affaires"
 
 #. module: patients_list
 #. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Debt"
+msgstr "Dette"
+
+#. module: patients_list
+#. odoo-javascript
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 #: model:ir.model.fields.selection,name:patients_list.selection__appointment_record__reason__checkup
 msgid "Dental Check-up"
@@ -840,6 +863,12 @@ msgid "Enter patient first name, last name or full name..."
 msgstr "Entrez le prénom, nom ou nom complet du patient..."
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_search.js:0
+msgid "Enter patient name or phone number..."
+msgstr "Saisir le nom ou le numéro de téléphone du patient..."
+
+#. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__12h
 msgid "every 12 hours"
 msgstr "toutes les 12 heures"
@@ -896,6 +925,12 @@ msgstr "Premier"
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__first_name
 msgid "First name"
+msgstr "Prénom"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "First Name"
 msgstr "Prénom"
 
 #. module: patients_list
@@ -1092,6 +1127,12 @@ msgid "Last name"
 msgstr "Nom"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Last Name"
+msgstr "Nom"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_cancel_wizard__write_uid
 #: model:ir.model.fields,field_description:patients_list.field_appointment_record__write_uid
 #: model:ir.model.fields,field_description:patients_list.field_cities_records__write_uid
@@ -1187,6 +1228,12 @@ msgstr "Chargement des rendez-vous..."
 #: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "Loading collections..."
 msgstr "Chargement des encaissements..."
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Loading patient file..."
+msgstr "Chargement de la fiche patient..."
 
 #. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__locale
@@ -1289,6 +1336,7 @@ msgstr "Montant min"
 
 #. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_patients__mobile
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Mobile"
 msgstr "Mobile"
 
@@ -1393,6 +1441,12 @@ msgstr "Jour suivant"
 
 #. module: patients_list
 #. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "No appointment"
+msgstr "Aucun rendez-vous"
+
+#. module: patients_list
+#. odoo-javascript
 #: code:addons/patients_list/static/src/xml/today_appointments.xml:0
 msgid "No Appointments"
 msgstr "Aucun rendez-vous"
@@ -1432,6 +1486,12 @@ msgstr "Aucun paiement pour"
 #: code:addons/patients_list/static/src/js/patient_search.js:0
 msgid "No results found"
 msgstr "Aucun résultat trouvé"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "No treatment recorded"
+msgstr "Aucun traitement enregistré"
 
 #. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.not_interested_reason_view_form
@@ -1529,6 +1589,12 @@ msgid "Open patient file"
 msgstr "Ouvrir le dossier du patient"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Open the appointment"
+msgstr "Ouvrir le rendez-vous"
+
+#. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__orale
 msgid "oral route"
 msgstr "voie orale"
@@ -1572,6 +1638,12 @@ msgid "Other"
 msgstr "Autre"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Paid"
+msgstr "Versé"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_record__patient
 #: model:ir.model.fields,field_description:patients_list.field_contact_record__patient
 #: model:ir.model.fields,field_description:patients_list.field_contact_stage_wizard__patient_id
@@ -1596,6 +1668,13 @@ msgid "Patient attachments"
 msgstr "Pièces jointes du patient"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+#: model:ir.actions.client,name:patients_list.action_patient_file
+msgid "Patient File"
+msgstr "Fiche patient"
+
+#. module: patients_list
 #: model_terms:ir.ui.view,arch_db:patients_list.quotations_prepare_wizard_view_form
 msgid "Patient Information"
 msgstr "Informations du patient"
@@ -1610,6 +1689,12 @@ msgstr "Liste des patients"
 #: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "Patient name..."
 msgstr "Nom du patient..."
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Patient not found"
+msgstr "Patient introuvable"
 
 #. module: patients_list
 #: model:ir.actions.act_window,name:patients_list.patient_payment_list_action
@@ -1752,6 +1837,7 @@ msgstr "Jour précédent"
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment_wizard__price
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan_lines__price
 #: model:ir.model.fields,field_description:patients_list.field_treatments__price
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Price"
 msgstr "Prix"
 
@@ -1955,6 +2041,12 @@ msgid "Search by first name, last name or full name"
 msgstr "Rechercher par prénom, nom ou nom complet"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_search.js:0
+msgid "Search by name or phone number"
+msgstr "Rechercher par nom ou numéro de téléphone"
+
+#. module: patients_list
 #: model:ir.ui.menu,name:patients_list.menu_patient_search
 msgid "Search Patient"
 msgstr "Rechercher un patient"
@@ -2020,6 +2112,12 @@ msgstr "Statut"
 #: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__route__sublinguale
 msgid "sublingual route"
 msgstr "voie sublinguale"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Subtotal"
+msgstr "Sous-total"
 
 #. module: patients_list
 #: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__dose_unit__suppositoire
@@ -2103,6 +2201,12 @@ msgstr "Ce mois-ci"
 
 #. module: patients_list
 #. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "This patient has no appointment yet."
+msgstr "Ce patient n'a encore aucun rendez-vous."
+
+#. module: patients_list
+#. odoo-javascript
 #: code:addons/patients_list/static/src/js/payments_page.js:0
 msgid "This week"
 msgstr "Cette semaine"
@@ -2162,6 +2266,7 @@ msgstr "Douleur dentaire"
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment__total
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment_wizard__total
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan_lines__total
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Total"
 msgstr "Total"
 
@@ -2182,6 +2287,18 @@ msgid "Total Deals"
 msgstr "Total des affaires"
 
 #. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Total Debt"
+msgstr "Total dette"
+
+#. module: patients_list
+#. odoo-javascript
+#: code:addons/patients_list/static/src/js/patient_file.js:0
+msgid "Total Paid"
+msgstr "Total payé"
+
+#. module: patients_list
 #: model:ir.model.fields,field_description:patients_list.field_appointment_record__total_payments
 #: model:ir.model.fields,field_description:patients_list.field_patients__payment_total
 msgid "Total Payments"
@@ -2191,6 +2308,7 @@ msgstr "Total des paiements"
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment__treatment
 #: model:ir.model.fields,field_description:patients_list.field_quotations_treatment_wizard__treatment
 #: model:ir.model.fields,field_description:patients_list.field_treatment_plan_lines__treatment
+#: code:addons/patients_list/static/src/js/patient_file.js:0
 msgid "Treatment"
 msgstr "Traitement"
 
@@ -2249,6 +2367,21 @@ msgstr "Liste des plans de traitement"
 #: model:ir.model.fields.selection,name:patients_list.selection__prescription_line__freq__2j
 msgid "twice a day"
 msgstr "2 fois par jour"
+
+#. module: patients_list
+#: model:ir.model.fields,field_description:patients_list.field_patient_prescription__type
+msgid "Type"
+msgstr "Type"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__patient_prescription__type__type1
+msgid "Type 1"
+msgstr "Type 1"
+
+#. module: patients_list
+#: model:ir.model.fields.selection,name:patients_list.selection__patient_prescription__type__type2
+msgid "Type 2"
+msgstr "Type 2"
 
 #. module: patients_list
 #. odoo-javascript

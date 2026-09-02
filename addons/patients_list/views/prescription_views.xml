@@ -22,8 +22,9 @@
             <list>
                 <field name="name"/>
                 <field name="patient_id"/>
-                <field name="doctor_name"/>
+<!--                <field name="doctor_name"/>-->
                 <field name="date"/>
+                <field name="type"/>
             </list>
         </field>
     </record>
@@ -36,16 +37,16 @@
             <form>
 
                 <header>
-                    <button
-                            name="action_print_prescription"
-                            string="🖨️ Imprimer l'ordonnance"
-                            type="object"
-                            class="btn-primary"
-                            icon="fa-print"
-                    />
+<!--                    <button-->
+<!--                            name="action_print_prescription"-->
+<!--                            string="🖨️ Imprimer l'ordonnance"-->
+<!--                            type="object"-->
+<!--                            class="btn-primary"-->
+<!--                            icon="fa-print"-->
+<!--                    />-->
                     <button
                             name="action_print_prescription_letterhead"
-                            string="🖨️ Imprimer (Entete Taiba)"
+                            string="🖨️ Print"
                             type="object"
                             class="btn-secondary"
                             icon="fa-print"
@@ -59,8 +60,9 @@
                         <field name="ordre_number" readonly="1"/>
                         <field name="patient_id"/>
                         <field name="appointment_id"/>
-                        <field name="doctor_name"/>
+<!--                        <field name="doctor_name"/>-->
                         <field name="date"/>
+                        <field name="type"/>
                     </group>
 
                     <notebook>

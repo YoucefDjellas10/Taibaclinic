@@ -1,7 +1,8 @@
 /** @odoo-module **/
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { Component, useState, useRef } from "@odoo/owl";
+import { Component, useState, useRef, onWillStart } from "@odoo/owl";
+import { router } from "@web/core/browser/router";
 import { _t } from "@web/core/l10n/translation";
 
 console.log("JS LOADED OK");
@@ -65,6 +66,26 @@ function patientScore(patient, searchWords) {
     return totalScore;
 }
 
+// Ne garde que les chiffres : "05 50 49" -> "055049"
+const PATIENT_FIELDS = [
+    "name", "first_name", "last_name", "gender", "mobile", "email", "stage", "age",
+];
+
+function digitsOnly(str) {
+    return (str || "").replace(/[^0-9]/g, "");
+}
+
+// Plus le score est bas, plus le resultat remonte. Un numero est un
+// critere precis : on le place devant les correspondances de nom.
+function phoneScore(mobile, digits) {
+    const m = digitsOnly(mobile);
+    if (!m) return 99;
+    if (m === digits) return -3;
+    if (m.startsWith(digits)) return -2;
+    if (m.includes(digits)) return -1;
+    return 99;
+}
+
 function buildDomains(words) {
     if (words.length === 0) return [["id", "=", 0]];
 
@@ -92,8 +113,18 @@ class PatientSearchPage extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
 
+        // Recherche transmise par la fiche patient quand on revient en arriere :
+        // elle est rejouee au chargement pour retrouver la meme liste.
+        const act = this.props.action || {};
+        const url = router.current || {};
+        const initialQuery =
+            (act.params && act.params.search_query) ||
+            (act.context && act.context.search_query) ||
+            url.search_query ||
+            "";
+
         this.state = useState({
-            query: "",
+            query: initialQuery,
             results: [],
             searched: false,
             loading: false,
@@ -102,14 +133,20 @@ class PatientSearchPage extends Component {
         this.searchInputRef = useRef("searchInput");
         this.debounceTimer = null;
         this.searchToken = 0;
+
+        onWillStart(async () => {
+            if (initialQuery) {
+                await this.onSearch();
+            }
+        });
     }
 
     get labels() {
         return {
             clinicName:    _t("Taiba Dental Clinic"),
             title:         _t("Patient Search"),
-            subtitle:      _t("Search by first name, last name or full name"),
-            placeholder:   _t("Enter patient first name, last name or full name..."),
+            subtitle:      _t("Search by name or phone number"),
+            placeholder:   _t("Enter patient name or phone number..."),
             search:        _t("Search"),
             searching:     _t("Searching..."),
             newBtn:        _t("New"),
@@ -143,36 +180,39 @@ class PatientSearchPage extends Component {
         this.state.searched = false;
 
         try {
+            // Les mots purement numeriques sont traites comme un telephone,
+            // pas comme un nom.
             const searchWords = normalize(raw)
                 .split(" ")
-                .filter(w => w.length >= 3);
+                .filter(w => w.length >= 3 && !/^[0-9]+$/.test(w));
+            const digits = digitsOnly(raw);
+            const searchPhone = digits.length >= 3;
 
-            if (searchWords.length === 0) {
+            if (searchWords.length === 0 && !searchPhone) {
                 this.state.results = [];
                 this.state.searched = true;
                 return;
             }
 
-            // 1. Pool large depuis Odoo (1ère lettre de chaque mot en OR)
-            const domain = buildDomains(searchWords);
-            const pool = await this.orm.searchRead(
-                "patients",
-                domain,
-                ["name", "first_name", "last_name", "gender", "mobile", "email", "stage", "age"],
-                { limit: 500 }
-            );
-            if (token !== this.searchToken) return; // une recherche plus récente a été lancée entre-temps
+            // 1. Les deux recherches partent en parallele : nom et telephone.
+            const [nameScored, phoneScored] = await Promise.all([
+                searchWords.length ? this._searchByName(searchWords) : [],
+                searchPhone ? this._searchByPhone(digits) : [],
+            ]);
+            if (token !== this.searchToken) return; // une recherche plus recente a demarre
 
-            // 2. Score + filtre côté JS
-            const scored = [];
-            for (const p of pool) {
-                const score = patientScore(p, searchWords);
-                if (score !== null) {
-                    scored.push({ patient: p, score });
+            // 2. Fusion sur l'id : un patient trouve par les deux voies
+            //    garde son meilleur score.
+            const byId = new Map();
+            for (const entry of [...phoneScored, ...nameScored]) {
+                const previous = byId.get(entry.patient.id);
+                if (!previous || entry.score < previous.score) {
+                    byId.set(entry.patient.id, entry);
                 }
             }
 
             // 3. Tri par score (meilleur = plus petit score en premier)
+            const scored = [...byId.values()];
             scored.sort((a, b) => a.score - b.score);
             const results = scored.map(s => s.patient).slice(0, 50);
 
@@ -206,6 +246,8 @@ class PatientSearchPage extends Component {
 
             this.state.results = results;
             this.state.searched = true;
+            // La requete vit dans l'URL : elle survit a un rafraichissement.
+            router.replaceState({ search_query: raw });
 
         } catch (error) {
             if (token !== this.searchToken) return;
@@ -215,6 +257,51 @@ class PatientSearchPage extends Component {
         } finally {
             if (token === this.searchToken) this.state.loading = false;
         }
+    }
+
+    // Recherche floue sur le nom : pool large depuis Odoo, puis score en JS.
+    async _searchByName(searchWords) {
+        const pool = await this.orm.searchRead(
+            "patients",
+            buildDomains(searchWords),
+            PATIENT_FIELDS,
+            { limit: 500 }
+        );
+        const scored = [];
+        for (const p of pool) {
+            const score = patientScore(p, searchWords);
+            if (score !== null) {
+                scored.push({ patient: p, score });
+            }
+        }
+        return scored;
+    }
+
+    // Recherche sur le numero de mobile.
+    async _searchByPhone(digits) {
+        let pool = await this.orm.searchRead(
+            "patients",
+            [["mobile", "ilike", digits]],
+            PATIENT_FIELDS,
+            { limit: 200 }
+        );
+
+        // Filet de securite : si un numero a ete saisi avec des espaces ou
+        // des tirets, le ilike ci-dessus le manque. On repart alors des
+        // quatre derniers chiffres et on compare hors separateurs.
+        if (pool.length === 0 && digits.length >= 4) {
+            const wide = await this.orm.searchRead(
+                "patients",
+                [["mobile", "ilike", digits.slice(-4)]],
+                PATIENT_FIELDS,
+                { limit: 500 }
+            );
+            pool = wide.filter(p => digitsOnly(p.mobile).includes(digits));
+        }
+
+        return pool
+            .map(p => ({ patient: p, score: phoneScore(p.mobile, digits) }))
+            .filter(entry => entry.score !== 99);
     }
 
     onKeyDown(ev) {
@@ -228,16 +315,18 @@ class PatientSearchPage extends Component {
         this.state.query = "";
         this.state.results = [];
         this.state.searched = false;
+        router.replaceState({ search_query: undefined });
         if (this.searchInputRef.el) this.searchInputRef.el.focus();
     }
 
+    // Ouvre la fiche patient dediee (page OWL) plutot que le formulaire Odoo.
     openPatient(patientId) {
         this.action.doAction({
-            type: "ir.actions.act_window",
-            res_model: "patients",
-            res_id: patientId,
-            views: [[false, "form"]],
-            target: "current",
+            type: "ir.actions.client",
+            tag: "patients_list.patient_file_action",
+            name: _t("Patient File"),
+            params: { patient_id: patientId, search_query: this.state.query },
+            context: { patient_id: patientId, search_query: this.state.query },
         });
     }
 

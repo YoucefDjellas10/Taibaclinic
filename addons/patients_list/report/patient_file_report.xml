@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Format dedie : l'en-tete vit dans le flux (thead repete), donc pas de bande a
+         reserver en haut. margin_bottom couvre le pied repete. -->
+    <record id="paperformat_patient_file" model="report.paperformat">
+        <field name="name">Patient File A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_patient_file" model="ir.actions.report">
+        <field name="name">Patient File</field>
+        <field name="model">patients</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">patients_list.patient_file_template</field>
+        <field name="report_file">patients_list.patient_file_template</field>
+        <field name="paperformat_id" ref="paperformat_patient_file"/>
+        <field name="binding_model_id" ref="model_patients"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

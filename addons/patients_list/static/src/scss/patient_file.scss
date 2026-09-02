@@ -1,0 +1,536 @@
+/* ===================================================
+   Taiba Dental Clinic - Fiche patient
+   =================================================== */
+
+.o_patient_file_page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: auto !important;
+    overflow-y: auto !important;
+    background: #f1f2f4;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------
+   EN-TETE
+   --------------------------------------------------- */
+.pf_hero {
+    background: #333d47;
+    border-bottom: 3px solid #00a09d;
+    padding: 8px 14px 9px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+
+.pf_hero_inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    padding-right: 44px;
+}
+
+/* ---- Ligne unique : clinique + patient ---- */
+.pf_topline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.pf_divider {
+    width: 1px;
+    align-self: stretch;
+    min-height: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 4px;
+}
+
+.pf_logo {
+    height: 30px;
+    width: auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.pf_clinic_text { flex: 0 0 auto; min-width: 0; }
+
+.pf_clinic_name {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.pf_clinic_sub {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 1px;
+}
+
+.pf_side_actions {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pf_back_btn,
+.pf_print_btn {
+    height: 32px; width: 32px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #fff; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+.pf_back_btn:hover,
+.pf_print_btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+.pf_print_btn {
+    height: 32px; width: 32px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #fff; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+/* ---- Identite patient ---- */
+.pf_avatar {
+    width: 34px; height: 34px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+}
+
+.pf_patient_main { flex: 1 1 auto; min-width: 0; }
+
+.pf_patient_name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pf_patient_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+}
+
+.pf_meta_item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pf_meta_label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.pf_meta_value {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+}
+
+/* ---- Boutons d'action ---- */
+.pf_actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.pf_btn {
+    height: 29px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: filter 0.15s, transform 0.1s;
+}
+.pf_btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.pf_btn:active { transform: translateY(0); }
+
+/* Couleurs reprises des boutons existants de la fiche patient */
+.pf_btn_contact { background: #0B3C5D; }
+.pf_btn_attachment { background: #495057; }
+.pf_btn_appointment { background: #17a2b8; }
+.pf_btn_payment { background: #03820A; }
+
+.pf_btn_ghost {
+    background: #fff;
+    color: #4b555f;
+    border: 1px solid #dfe3e8;
+    margin: 14px auto 0;
+    max-width: 220px;
+}
+
+/* ---------------------------------------------------
+   CORPS
+   --------------------------------------------------- */
+.pf_body {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 14px 36px;
+}
+
+/* ---- Etats vides ---- */
+.pf_placeholder {
+    text-align: center;
+    padding: 50px 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+    color: #6b7280;
+}
+.pf_placeholder .fa { color: #c9ced6; margin-bottom: 16px; }
+.pf_placeholder h3 { font-size: 19px; font-weight: 700; color: #1f2937; margin: 0 0 8px; }
+.pf_placeholder p { margin: 0 0 16px; font-size: 15px; }
+.pf_placeholder .pf_btn { margin: 0 auto; max-width: 240px; }
+
+/* ---- Totaux : cartes claires dans le bandeau ardoise ---- */
+/* Mobile : une carte par ligne, libelle a gauche / montant a droite */
+.pf_totals {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    align-content: center;
+}
+
+.pf_total_card {
+    background: #f1f2f4;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 7px 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pf_total_label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+/* Jamais de troncature : le montant s'affiche en entier */
+.pf_total_value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    white-space: nowrap;
+}
+
+.pf_total_paid { background: #e8f6ed; }
+.pf_total_paid .pf_total_label { color: #4b7c5c; }
+.pf_total_paid .pf_total_value { color: #1e7e34; }
+
+.pf_total_debt { background: #fdeceb; }
+.pf_total_debt .pf_total_label { color: #9c5b56; }
+.pf_total_debt .pf_total_value { color: #c0392b; }
+
+/* Mobile : les totaux passent sous les boutons */
+.pf_hero_grid { display: block; }
+.pf_hero_left { margin-bottom: 8px; }
+
+/* ---- En-tete de colonnes : desktop uniquement ---- */
+.pf_table_head { display: none; }
+
+/* ---- Cartes de rendez-vous ---- */
+.pf_appointments {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pf_apt_card {
+    background: #fff;
+    border: 1px solid #dfe3e8;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pf_apt_card:hover {
+    border-color: #c2c8cf;
+    box-shadow: 0 4px 16px rgba(44, 52, 59, 0.12);
+}
+
+/* Bloc date, cliquable */
+.pf_apt_date {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #f5f6f8;
+    border-bottom: 1px solid #e4e7ea;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.pf_apt_date:hover { background: #eaecf0; }
+
+.pf_date_value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.pf_apt_ref {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    background: #eaecef;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.pf_apt_open {
+    margin-left: auto;
+    color: #4b555f;
+    font-size: 13px;
+}
+
+.pf_status_badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.pf_badge_scheduled { background: #e2d9f3; color: #432874; }
+.pf_badge_confirmed { background: #d4edda; color: #155724; }
+.pf_badge_progress { background: #fde8d8; color: #b05a00; }
+.pf_badge_completed { background: #d4edda; color: #155724; }
+.pf_badge_cancelled { background: #f8d7da; color: #842029; }
+.pf_badge_default { background: #e9ecef; color: #495057; }
+
+/* Lignes de traitement */
+.pf_apt_lines { padding: 6px 16px; }
+
+.pf_line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #f1f2f4;
+    font-size: 14px;
+}
+.pf_line:last-child { border-bottom: none; }
+
+.pf_line_name { color: #374151; min-width: 0; }
+.pf_line_qty {
+    font-size: 12px;
+    color: #6b7280;
+    margin-left: 6px;
+}
+.pf_line_price {
+    color: #1f2937;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pf_line_empty .pf_line_name { color: #9ca3af; font-style: italic; }
+
+.pf_line_total {
+    border-top: 1px solid #dfe3e8;
+    margin-top: 2px;
+    padding-top: 9px;
+    font-weight: 700;
+}
+.pf_line_total .pf_line_name { color: #1f2937; }
+.pf_line_total .pf_line_price { color: #4b555f; font-size: 15px; }
+
+/* Verse / dette */
+.pf_apt_paid,
+.pf_apt_debt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 16px;
+    border-top: 1px solid #f1f2f4;
+}
+
+.pf_cell_label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.pf_cell_value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+    white-space: nowrap;
+}
+
+.pf_debt_open { color: #c0392b; }
+.pf_debt_clear { color: #1e7e34; }
+
+/* ---------------------------------------------------
+   DESKTOP : disposition en tableau
+   --------------------------------------------------- */
+@media (min-width: 861px) {
+    .pf_hero { padding: 8px 40px 10px; }
+    .pf_side_actions {
+        position: static;
+        align-self: flex-start;
+        flex-shrink: 0;
+    }
+    .pf_body { padding: 16px 40px 46px; }
+
+    .pf_logo { height: 34px; }
+    .pf_clinic_name { font-size: 19px; }
+    .pf_patient_name { font-size: 19px; }
+    .pf_avatar { width: 36px; height: 36px; font-size: 13px; }
+    .pf_topline { flex-wrap: nowrap; gap: 12px; }
+
+    /* Identite + boutons a gauche, totaux a droite */
+    .pf_hero_inner { padding-right: 0; }
+    .pf_hero_grid {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .pf_hero_left {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+    /* Trois colonnes assez larges pour un montant a 6 chiffres */
+    .pf_totals {
+        flex: 0 0 auto;
+        width: 460px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .pf_total_card {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1px;
+        padding: 8px 12px;
+    }
+    .pf_total_value { font-size: 17px; }
+
+    .pf_actions {
+        display: flex;
+        gap: 10px;
+    }
+    .pf_btn { padding: 0 15px; }
+
+    .pf_totals { gap: 14px; }
+    .pf_total_card { padding: 14px 18px; }
+    .pf_total_value { font-size: 21px; }
+
+    /* Grille commune a l'en-tete et aux cartes : 5 colonnes alignees */
+    .pf_table_head,
+    .pf_apt_card {
+        display: grid;
+        grid-template-columns: 200px 1fr 150px 150px;
+        align-items: stretch;
+    }
+
+    .pf_table_head {
+        padding: 0 16px 8px;
+        gap: 0;
+    }
+    .pf_table_head span {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: #6b7280;
+    }
+    /* La colonne "prix" est portee par la colonne traitements */
+    .pf_table_head .pf_col_price { display: none; }
+    .pf_table_head .pf_col_paid,
+    .pf_table_head .pf_col_debt { text-align: center; }
+
+    .pf_apt_date {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 6px;
+        border-bottom: none;
+        border-right: 1px solid #e4e7ea;
+    }
+    .pf_apt_open { margin-left: 0; }
+
+    .pf_apt_lines {
+        padding: 10px 18px;
+        border-right: 1px solid #f1f2f4;
+    }
+
+    .pf_apt_paid,
+    .pf_apt_debt {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-top: none;
+        text-align: center;
+    }
+    .pf_apt_debt { border-left: 1px solid #f1f2f4; }
+    .pf_cell_value { font-size: 17px; }
+}
+
+@media (min-width: 1200px) {
+    .pf_hero_inner,
+    .pf_body { max-width: 1400px; }
+}

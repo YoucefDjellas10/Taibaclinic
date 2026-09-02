@@ -19,6 +19,7 @@
         'views/payment_patient_views.xml',
         'views/patient_search_action.xml',
         'views/payments_page_action.xml',
+        'views/patient_file_action.xml',
         'data/sequence.xml',
         'report/prescription_report.xml',
         'report/prescription_template.xml',
@@ -38,6 +39,8 @@
         "report/report_prescription_template.xml",
         "report/prescription_letterhead_template.xml",
         "report/prescription_letterhead_report.xml",
+        "report/patient_file_report.xml",
+        "report/patient_file_template.xml",
     ],
     'assets': {
         'web.assets_backend': [
@@ -50,6 +53,9 @@
             'patients_list/static/src/js/payments_page.js',
             'patients_list/static/src/xml/payments_page.xml',
             'patients_list/static/src/scss/payments_page.scss',
+            'patients_list/static/src/js/patient_file.js',
+            'patients_list/static/src/xml/patient_file.xml',
+            'patients_list/static/src/scss/patient_file.scss',
         ],
     },
     'license': 'LGPL-3',

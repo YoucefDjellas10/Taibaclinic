@@ -257,5 +257,9 @@ class Patients(models.Model):
     def action_resend(self):
         self.stage = 'new'
 
+    def action_print_file(self):
+        self.ensure_one()
+        return self.env.ref('patients_list.action_report_patient_file').report_action(self)
+
 
 

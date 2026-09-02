@@ -32,6 +32,7 @@
                             <field name="nd_mobile"/>
                             <field name="account"/>
                             <field name="speciality"/>
+                            <field name="type"/>
                         </group>
                     </group>
                 </sheet>

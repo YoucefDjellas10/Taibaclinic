@@ -161,6 +161,12 @@ msgid "Appointment for patients"
 msgstr "Rendez-vous des patients"
 
 #. module: doctors_list
+#. odoo-javascript
+#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
+msgid "apres cout labo"
+msgstr "après coût labo"
+
+#. module: doctors_list
 #: model_terms:ir.ui.view,arch_db:doctors_list.dental_lab_order_view_form
 msgid "Are you sure you want to cancel this order?"
 msgstr "Êtes-vous sûr de vouloir annuler cette commande ?"
@@ -204,6 +210,12 @@ msgstr "B3"
 #: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order__general_shade__b4
 msgid "B4"
 msgstr "B4"
+
+#. module: doctors_list
+#. odoo-javascript
+#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
+msgid "benefice net"
+msgstr "bénéfice net"
 
 #. module: doctors_list
 #: model_terms:ir.ui.view,arch_db:doctors_list.dental_lab_order_view_form
@@ -275,6 +287,23 @@ msgstr "Annulé"
 #: model:ir.model.fields,field_description:doctors_list.field_doctors__category
 msgid "Category"
 msgstr "Catégorie"
+
+#. module: doctors_list
+#: model:ir.model.fields,field_description:doctors_list.field_appointment_record__category
+#: model:ir.model.fields,field_description:doctors_list.field_patient_payment__category
+#: model:ir.model.fields,field_description:doctors_list.field_quotations__category
+#: model:ir.model.fields,field_description:doctors_list.field_quotations_prepare_wizard__category
+#: model:ir.model.fields,field_description:doctors_list.field_quotations_treatment__category
+#: model:ir.model.fields,field_description:doctors_list.field_quotations_treatment_wizard__category
+#: model:ir.model.fields,field_description:doctors_list.field_treatment_plan_lines__category
+msgid "category"
+msgstr "catégorie"
+
+#. module: doctors_list
+#. odoo-javascript
+#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
+msgid "ce mois"
+msgstr "ce mois"
 
 #. module: doctors_list
 #. odoo-javascript
@@ -551,6 +580,12 @@ msgid "Draft"
 msgstr "Brouillon"
 
 #. module: doctors_list
+#: model:ir.model.fields.selection,name:doctors_list.selection__create_lab_order_wizard_line__prosthesis_type__crown_emax
+#: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order_line__prosthesis_type__crown_emax
+msgid "e.max Crown"
+msgstr "Couronne e.max"
+
+#. module: doctors_list
 #. odoo-javascript
 #: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
 msgid "Efficacite"
@@ -704,6 +739,11 @@ msgid "Invoiced"
 msgstr "Facturé"
 
 #. module: doctors_list
+#: model:ir.model.fields,field_description:doctors_list.field_appointment_record__Labo_ids
+msgid "Lab lines"
+msgstr "Lignes labo"
+
+#. module: doctors_list
 #: model_terms:ir.ui.view,arch_db:doctors_list.report_dental_lab_order_document
 msgid "LAB ORDER"
 msgstr ""
@@ -736,11 +776,6 @@ msgid "Lab Technician"
 msgstr ""
 
 #. module: doctors_list
-#: model:ir.model.fields,field_description:doctors_list.field_appointment_record__Labo_ids
-msgid "Lab lines"
-msgstr "Lignes labo"
-
-#. module: doctors_list
 #. odoo-javascript
 #: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
 msgid "Labo :"
@@ -764,6 +799,21 @@ msgstr "Laboratoire"
 #: model:ir.ui.menu,name:doctors_list.laboratory_list_list_sub
 msgid "Laboratory list"
 msgstr "Liste des laboratoires"
+
+#. module: doctors_list
+#: model:ir.model,name:doctors_list.model_laboratory_list
+msgid "laboratory list"
+msgstr "liste des laboratoires"
+
+#. module: doctors_list
+#: model:ir.model,name:doctors_list.model_laboratory_product
+msgid "laboratory product list"
+msgstr "liste des produits de laboratoire"
+
+#. module: doctors_list
+#: model:ir.model.fields,field_description:doctors_list.field_doctors__last_name
+msgid "Last name"
+msgstr "Nom"
 
 #. module: doctors_list
 #: model:ir.model.fields,field_description:doctors_list.field_adjustment_stage_wizard__write_uid
@@ -798,9 +848,9 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: doctors_list
-#: model:ir.model.fields,field_description:doctors_list.field_doctors__last_name
-msgid "Last name"
-msgstr "Nom"
+#: model:ir.model,name:doctors_list.model_treatment_plan_lines
+msgid "lines plan of patients treatments"
+msgstr "lignes du plan de traitement des patients"
 
 #. module: doctors_list
 #: model:ir.model.fields.selection,name:doctors_list.selection__create_lab_order_wizard_line__material__emax
@@ -830,6 +880,12 @@ msgstr "Matériau"
 #: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
 msgid "Medecin"
 msgstr "Médecin"
+
+#. module: doctors_list
+#. odoo-javascript
+#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
+msgid "medecin(s)"
+msgstr "médecin(s)"
 
 #. module: doctors_list
 #: model:ir.model.fields.selection,name:doctors_list.selection__create_lab_order_wizard_line__material__full_metal
@@ -967,12 +1023,6 @@ msgid "Other"
 msgstr "Autre"
 
 #. module: doctors_list
-#: model:ir.model.fields.selection,name:doctors_list.selection__create_lab_order_wizard_line__material__pmma
-#: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order_line__material__pmma
-msgid "PMMA"
-msgstr "PMMA"
-
-#. module: doctors_list
 #: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order__invoice_status__paid
 msgid "Paid"
 msgstr "Payé"
@@ -982,6 +1032,12 @@ msgstr "Payé"
 #: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
 msgid "Part Clinique"
 msgstr "Part clinique"
+
+#. module: doctors_list
+#. odoo-javascript
+#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
+msgid "part clinique moy."
+msgstr "part clinique moy."
 
 #. module: doctors_list
 #. odoo-javascript
@@ -1050,6 +1106,12 @@ msgid "Planifies"
 msgstr "Planifiés"
 
 #. module: doctors_list
+#: model:ir.model.fields.selection,name:doctors_list.selection__create_lab_order_wizard_line__material__pmma
+#: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order_line__material__pmma
+msgid "PMMA"
+msgstr "PMMA"
+
+#. module: doctors_list
 #: model:ir.model.fields.selection,name:doctors_list.selection__create_lab_order_wizard_line__material__metal_ceramic
 #: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order_line__material__metal_ceramic
 msgid "Porcelain-Fused-to-Metal"
@@ -1060,6 +1122,11 @@ msgstr "Céramo-métallique"
 #: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order_line__prosthesis_type__crown_pfm
 msgid "Porcelain-Fused-to-Metal Crown"
 msgstr "Couronne céramo-métallique"
+
+#. module: doctors_list
+#: model:ir.model.fields,field_description:doctors_list.field_doctors__type
+msgid "Prescription Type"
+msgstr "Type d'ordonnance"
 
 #. module: doctors_list
 #: model:ir.model.fields,field_description:doctors_list.field_quotations_treatment__price
@@ -1120,6 +1187,16 @@ msgstr "Quantité"
 #: model:ir.model.fields,field_description:doctors_list.field_quotations_treatment_wizard__quotation
 msgid "Quotation"
 msgstr "Devis"
+
+#. module: doctors_list
+#: model:ir.model,name:doctors_list.model_quotations
+msgid "quotations for patients"
+msgstr "devis pour les patients"
+
+#. module: doctors_list
+#: model:ir.model,name:doctors_list.model_quotations_treatment
+msgid "quotations Treatment for patients"
+msgstr "traitement du devis pour les patients"
 
 #. module: doctors_list
 #. odoo-javascript
@@ -1209,11 +1286,6 @@ msgid "Rue Sakhri Ali - El Eulma 19600 - Tel. 0550 49 42 98"
 msgstr ""
 
 #. module: doctors_list
-#: model_terms:ir.ui.view,arch_db:doctors_list.report_dental_lab_order_document
-msgid "STATUS :"
-msgstr ""
-
-#. module: doctors_list
 #: model:ir.model,name:doctors_list.model_send_order_wizard
 msgid "Send Lab Order Wizard"
 msgstr "Assistant d'envoi de la commande labo"
@@ -1262,7 +1334,7 @@ msgstr "Statut"
 
 #. module: doctors_list
 #: model_terms:ir.ui.view,arch_db:doctors_list.report_dental_lab_order_document
-msgid "TOTAL"
+msgid "STATUS :"
 msgstr ""
 
 #. module: doctors_list
@@ -1308,6 +1380,11 @@ msgid "Tooth Numbers (FDI)"
 msgstr "Numéros de dents (FDI)"
 
 #. module: doctors_list
+#: model_terms:ir.ui.view,arch_db:doctors_list.report_dental_lab_order_document
+msgid "TOTAL"
+msgstr ""
+
+#. module: doctors_list
 #: model:ir.model.fields,field_description:doctors_list.field_dental_lab_order__amount_total
 #: model:ir.model.fields,field_description:doctors_list.field_dental_lab_order_line__price_total
 #: model_terms:ir.ui.view,arch_db:doctors_list.dental_lab_order_view_form
@@ -1315,6 +1392,22 @@ msgstr "Numéros de dents (FDI)"
 #: model_terms:ir.ui.view,arch_db:doctors_list.view_create_lab_order_wizard_form
 msgid "Total"
 msgstr "Total"
+
+#. module: doctors_list
+#. odoo-javascript
+#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
+msgid "total a payer"
+msgstr "total à payer"
+
+#. module: doctors_list
+#: model:ir.model.fields,field_description:doctors_list.field_appointment_record__total_payments_labo
+msgid "Total labo"
+msgstr "Total labo"
+
+#. module: doctors_list
+#: model:ir.model.fields,field_description:doctors_list.field_laboratory_list__total_orders
+msgid "Total orders"
+msgstr "Total des commandes"
 
 #. module: doctors_list
 #: model:ir.model.fields,field_description:doctors_list.field_laboratory_list__total_paid
@@ -1331,16 +1424,6 @@ msgstr "Total RDV"
 #: model:ir.model.fields,field_description:doctors_list.field_laboratory_list__total_remaining
 msgid "Total Remaining"
 msgstr "Total restant"
-
-#. module: doctors_list
-#: model:ir.model.fields,field_description:doctors_list.field_appointment_record__total_payments_labo
-msgid "Total labo"
-msgstr "Total labo"
-
-#. module: doctors_list
-#: model:ir.model.fields,field_description:doctors_list.field_laboratory_list__total_orders
-msgid "Total orders"
-msgstr "Total des commandes"
 
 #. module: doctors_list
 #: model_terms:ir.ui.view,arch_db:doctors_list.report_dental_lab_order_document
@@ -1364,6 +1447,16 @@ msgstr "Traitement"
 #: model:ir.model.fields,field_description:doctors_list.field_doctors__treatments_lines
 msgid "Treatments"
 msgstr "Traitements"
+
+#. module: doctors_list
+#: model:ir.model.fields.selection,name:doctors_list.selection__doctors__type__type1
+msgid "Type 1"
+msgstr "Type 1"
+
+#. module: doctors_list
+#: model:ir.model.fields.selection,name:doctors_list.selection__doctors__type__type2
+msgid "Type 2"
+msgstr "Type 2"
 
 #. module: doctors_list
 #: model:ir.model.fields,field_description:doctors_list.field_create_lab_order_wizard_line__price_unit
@@ -1411,6 +1504,16 @@ msgid "Wizard Lab Order Line"
 msgstr "Ligne de commande labo (assistant)"
 
 #. module: doctors_list
+#: model:ir.model,name:doctors_list.model_quotations_prepare_wizard
+msgid "wizard quotations for patients"
+msgstr "assistant de devis pour les patients"
+
+#. module: doctors_list
+#: model:ir.model,name:doctors_list.model_quotations_treatment_wizard
+msgid "wizard quotations Treatment for patients"
+msgstr "assistant de traitement du devis pour les patients"
+
+#. module: doctors_list
 #: model:ir.model.fields,field_description:doctors_list.field_create_lab_order_wizard__work_type
 #: model:ir.model.fields,field_description:doctors_list.field_dental_lab_order__work_type
 #: model_terms:ir.ui.view,arch_db:doctors_list.report_dental_lab_order_document
@@ -1428,91 +1531,3 @@ msgstr "Zircone"
 #: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order_line__prosthesis_type__crown_zirconia
 msgid "Zirconia Crown"
 msgstr "Couronne en zircone"
-
-#. module: doctors_list
-#. odoo-javascript
-#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
-msgid "apres cout labo"
-msgstr "après coût labo"
-
-#. module: doctors_list
-#. odoo-javascript
-#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
-msgid "benefice net"
-msgstr "bénéfice net"
-
-#. module: doctors_list
-#: model:ir.model.fields,field_description:doctors_list.field_appointment_record__category
-#: model:ir.model.fields,field_description:doctors_list.field_patient_payment__category
-#: model:ir.model.fields,field_description:doctors_list.field_quotations__category
-#: model:ir.model.fields,field_description:doctors_list.field_quotations_prepare_wizard__category
-#: model:ir.model.fields,field_description:doctors_list.field_quotations_treatment__category
-#: model:ir.model.fields,field_description:doctors_list.field_quotations_treatment_wizard__category
-#: model:ir.model.fields,field_description:doctors_list.field_treatment_plan_lines__category
-msgid "category"
-msgstr "catégorie"
-
-#. module: doctors_list
-#. odoo-javascript
-#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
-msgid "ce mois"
-msgstr "ce mois"
-
-#. module: doctors_list
-#: model:ir.model.fields.selection,name:doctors_list.selection__create_lab_order_wizard_line__prosthesis_type__crown_emax
-#: model:ir.model.fields.selection,name:doctors_list.selection__dental_lab_order_line__prosthesis_type__crown_emax
-msgid "e.max Crown"
-msgstr "Couronne e.max"
-
-#. module: doctors_list
-#: model:ir.model,name:doctors_list.model_laboratory_list
-msgid "laboratory list"
-msgstr "liste des laboratoires"
-
-#. module: doctors_list
-#: model:ir.model,name:doctors_list.model_laboratory_product
-msgid "laboratory product list"
-msgstr "liste des produits de laboratoire"
-
-#. module: doctors_list
-#: model:ir.model,name:doctors_list.model_treatment_plan_lines
-msgid "lines plan of patients treatments"
-msgstr "lignes du plan de traitement des patients"
-
-#. module: doctors_list
-#. odoo-javascript
-#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
-msgid "medecin(s)"
-msgstr "médecin(s)"
-
-#. module: doctors_list
-#. odoo-javascript
-#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
-msgid "part clinique moy."
-msgstr "part clinique moy."
-
-#. module: doctors_list
-#: model:ir.model,name:doctors_list.model_quotations_treatment
-msgid "quotations Treatment for patients"
-msgstr "traitement du devis pour les patients"
-
-#. module: doctors_list
-#: model:ir.model,name:doctors_list.model_quotations
-msgid "quotations for patients"
-msgstr "devis pour les patients"
-
-#. module: doctors_list
-#. odoo-javascript
-#: code:addons/doctors_list/static/src/xml/doctor_dashboard.xml:0
-msgid "total a payer"
-msgstr "total à payer"
-
-#. module: doctors_list
-#: model:ir.model,name:doctors_list.model_quotations_treatment_wizard
-msgid "wizard quotations Treatment for patients"
-msgstr "assistant de traitement du devis pour les patients"
-
-#. module: doctors_list
-#: model:ir.model,name:doctors_list.model_quotations_prepare_wizard
-msgid "wizard quotations for patients"
-msgstr "assistant de devis pour les patients"
