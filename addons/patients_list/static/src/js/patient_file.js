@@ -261,13 +261,20 @@ export class PatientFilePage extends Component {
 
     // Rejoue les boutons definis sur le modele patients : la logique metier
     // (wizards, valeurs par defaut) reste cote Python.
+    //
+    // doActionButton et non orm.call + doAction : il passe par l'endpoint
+    // call_button, qui complete l'action renvoyee par Python (notamment "views",
+    // deduit de "view_mode"). Avec un simple call_kw, l'action arrive brute et
+    // le client plante sur action.views.map().
     async _runPatientAction(method) {
-        const result = await this.orm.call("patients", method, [[this.patientId]]);
-        if (result) {
-            await this.action.doAction(result, {
-                onClose: () => this._load(),
-            });
-        }
+        await this.action.doActionButton({
+            type: "object",
+            name: method,
+            resModel: "patients",
+            resId: this.patientId,
+            context: {},
+            onClose: () => this._load(),
+        });
     }
 
     onAddContact() {
