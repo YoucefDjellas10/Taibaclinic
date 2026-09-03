@@ -91,10 +91,14 @@ class TreatmentPlanInherit(models.Model):
     # traitement. Un related ne sait pas arbitrer entre deux sources : d'ou le
     # compute stocke, qui cree en plus la colonne dont le One2many
     # doctors.treatments_lines a besoin.
+    # Pas de required : dans le formulaire du rendez-vous, la ligne n'a pas
+    # encore de parent enregistre quand on la saisit, donc le calcul ne peut
+    # pas encore lire appointment.doctor. La presence du medecin est verifiee
+    # cote serveur par _check_min_price, une fois le lien etabli.
     doctor = fields.Many2one(
         'doctors', string="Doctor",
-        compute='_compute_doctor', store=True, readonly=False, required=True)
-    category = fields.Many2one(string='category', related='doctor.category', required=True)
+        compute='_compute_doctor', store=True, readonly=False)
+    category = fields.Many2one(string='category', related='doctor.category')
 
     price = fields.Monetary(compute='price_calculate', readonly=False, store=True)
 
