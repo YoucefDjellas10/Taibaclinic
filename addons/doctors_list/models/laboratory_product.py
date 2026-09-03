@@ -5,5 +5,5 @@ class LaboratoryProduct(models.Model):
     _name = 'laboratory.product'
     _description = 'laboratory product list'
 
-    name = fields.Char(string='Name')
+    name = fields.Char(string='Name', translate=True)
 

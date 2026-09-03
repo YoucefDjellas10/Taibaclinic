@@ -7,7 +7,7 @@
                 <sheet>
                     <group>
                         <field name="name" />
-                        <field name="price" />
+                        <field name="price" invisible="1"/>
                         <field name="currency" invisible="1"/>
                     </group>
                 </sheet>
@@ -20,8 +20,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
-                <field name="price"/>
-                <field name="currency" optional="hide"/>
+
             </list>
         </field>
     </record>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Le medecin du plan de traitement : il sert de repli pour les lignes
+         qui ne sont rattachees a aucun rendez-vous. -->
+    <record id="treatment_plan_form_inherit_doctor" model="ir.ui.view">
+        <field name="name">treatment.plan.form.inherit.doctor</field>
+        <field name="model">treatment.plan</field>
+        <field name="inherit_id" ref="patients_list.treatment_plan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='appointment']" position="after">
+                <field name="doctor"/>
+            </xpath>
+            <!-- Meme champ sur les lignes : il vient du rendez-vous, sinon du plan -->
+            <xpath expr="//field[@name='lines_ids']/list/field[@name='treatment']" position="after">
+                <field name="doctor"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

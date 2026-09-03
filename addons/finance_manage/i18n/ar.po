@@ -35,9 +35,23 @@ msgstr ""
 "                    سيتم تحديث المخزون. ستبقى الحالة <b>غير مدفوعة</b>."
 
 #. module: finance_manage
+#: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_payment_wizard_form
+msgid ""
+"A partial payment is accepted: the remaining amount stays due.\n"
+"                    Stock is not updated, an expense is created for the entered amount."
+msgstr ""
+"يُقبل الدفع الجزئي: يبقى المبلغ المتبقي مستحقًا.\n"
+"                    لا يتم تحديث المخزون، ويتم إنشاء مصروف بالمبلغ المُدخل."
+
+#. module: finance_manage
 #: model:ir.model.fields,field_description:finance_manage.field_material_inventory__active
 msgid "Active"
 msgstr "نشط"
+
+#. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_purchase_payment_wizard__amount_already_paid
+msgid "Already Paid"
+msgstr "المدفوع مسبقا"
 
 #. module: finance_manage
 #: model:ir.model.fields,field_description:finance_manage.field_expense_record__amount
@@ -48,6 +62,11 @@ msgstr "المبلغ"
 #: model:ir.model.fields,field_description:finance_manage.field_purchase_receive_wizard__amount
 msgid "Amount Paid"
 msgstr "المبلغ المدفوع"
+
+#. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_purchase_payment_wizard__amount_to_pay
+msgid "Amount to Pay"
+msgstr "المبلغ المطلوب دفعه"
 
 #. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_order_form
@@ -94,6 +113,7 @@ msgstr "متوفر"
 #. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_expense_refuse_wizard_form
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_receive_wizard_form
+#: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_payment_wizard_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -119,6 +139,11 @@ msgid "Category"
 msgstr "الفئة"
 
 #. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_pricing_list__category
+msgid "category"
+msgstr "الفئة"
+
+#. module: finance_manage
 #: model:ir.model.fields,field_description:finance_manage.field_product_category_record__name
 msgid "Category Name"
 msgstr "اسم الفئة"
@@ -132,6 +157,11 @@ msgstr "الإعدادات"
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_receive_wizard_form
 msgid "Confirm"
 msgstr "تأكيد"
+
+#. module: finance_manage
+#: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_payment_wizard_form
+msgid "Confirm Payment"
+msgstr "تأكيد الدفعة"
 
 #. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_expense_refuse_wizard_form
@@ -280,6 +310,11 @@ msgid "Expense"
 msgstr "نفقة"
 
 #. module: finance_manage
+#: model:ir.model,name:finance_manage.model_expense_record
+msgid "expense record list"
+msgstr "قائمة النفقات"
+
+#. module: finance_manage
 #: model:ir.model,name:finance_manage.model_expense_refuse_wizard
 msgid "Expense Refuse Reason Wizard"
 msgstr "معالج سبب رفض النفقة"
@@ -288,6 +323,11 @@ msgstr "معالج سبب رفض النفقة"
 #: model:ir.actions.act_window,name:finance_manage.expense_type_record_action
 #: model:ir.ui.menu,name:finance_manage.expense_type_record_sub
 msgid "Expense type"
+msgstr "نوع النفقة"
+
+#. module: finance_manage
+#: model:ir.model,name:finance_manage.model_expense_type_record
+msgid "expense type record"
 msgstr "نوع النفقة"
 
 #. module: finance_manage
@@ -323,6 +363,11 @@ msgstr "السجل"
 #: model:ir.model.fields,field_description:finance_manage.field_purchase_receive_wizard__id
 #: model:ir.model.fields,field_description:finance_manage.field_supplier_record__id
 msgid "ID"
+msgstr "المعرف"
+
+#. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_expense_record__name
+msgid "id"
 msgstr "المعرف"
 
 #. module: finance_manage
@@ -400,14 +445,14 @@ msgid "Material Inventory"
 msgstr "مخزون المواد"
 
 #. module: finance_manage
-#: model:ir.model,name:finance_manage.model_material_price_history
-msgid "Material Price History"
-msgstr "سجل أسعار المواد"
-
-#. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_material_inventory_form
 msgid "Material name..."
 msgstr "اسم المادة..."
+
+#. module: finance_manage
+#: model:ir.model,name:finance_manage.model_material_price_history
+msgid "Material Price History"
+msgstr "سجل أسعار المواد"
 
 #. module: finance_manage
 #: model:ir.ui.menu,name:finance_manage.menu_material_inventory_list
@@ -440,12 +485,14 @@ msgstr "الاسم"
 #: model:ir.model.fields,field_description:finance_manage.field_material_price_history__note
 #: model:ir.model.fields,field_description:finance_manage.field_pricing_list__note
 #: model:ir.model.fields,field_description:finance_manage.field_purchase_order_record__note
+#: model:ir.model.fields,field_description:finance_manage.field_purchase_payment_wizard__note
 msgid "Note"
 msgstr "ملاحظة"
 
 #. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.expense_record_form
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_order_form
+#: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_payment_wizard_form
 msgid "Notes..."
 msgstr "ملاحظات..."
 
@@ -464,6 +511,11 @@ msgstr "تاريخ الطلب"
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_order_form
 msgid "Order Lines"
 msgstr "بنود الطلب"
+
+#. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_purchase_payment_wizard__amount_total
+msgid "Order Total"
+msgstr "إجمالي الطلب"
 
 #. module: finance_manage
 #: model:ir.model.fields.selection,name:finance_manage.selection__material_inventory__category__other
@@ -496,6 +548,11 @@ msgid "Paid By"
 msgstr "دفع بواسطة"
 
 #. module: finance_manage
+#: model:ir.model.fields.selection,name:finance_manage.selection__purchase_order_record__payment_status__partial
+msgid "Partially Paid"
+msgstr "مدفوع جزئيا"
+
+#. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_order_form
 msgid "Payment"
 msgstr "الدفعة"
@@ -521,16 +578,16 @@ msgid "Price Category"
 msgstr "فئة السعر"
 
 #. module: finance_manage
-#: model:ir.model.fields,field_description:finance_manage.field_material_inventory__price_history_ids
-#: model_terms:ir.ui.view,arch_db:finance_manage.view_material_inventory_form
-msgid "Price History"
-msgstr "سجل الأسعار"
-
-#. module: finance_manage
 #: model:ir.actions.act_window,name:finance_manage.price_category_action
 #: model:ir.model,name:finance_manage.model_price_category
 msgid "Price category"
 msgstr "فئة السعر"
+
+#. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_material_inventory__price_history_ids
+#: model_terms:ir.ui.view,arch_db:finance_manage.view_material_inventory_form
+msgid "Price History"
+msgstr "سجل الأسعار"
 
 #. module: finance_manage
 #: model:ir.ui.menu,name:finance_manage.pricing_main
@@ -542,6 +599,11 @@ msgstr "التسعير"
 #: model:ir.ui.menu,name:finance_manage.pricing_list_sub
 msgid "Pricing list"
 msgstr "قائمة التسعير"
+
+#. module: finance_manage
+#: model:ir.model,name:finance_manage.model_pricing_list
+msgid "pricing list of all treatment"
+msgstr "قائمة تسعير جميع العلاجات"
 
 #. module: finance_manage
 #: model:ir.model.fields,field_description:finance_manage.field_app_products__product
@@ -567,6 +629,11 @@ msgid "Product list"
 msgstr "قائمة المنتجات"
 
 #. module: finance_manage
+#: model:ir.model,name:finance_manage.model_product_record
+msgid "product list"
+msgstr "قائمة المنتجات"
+
+#. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.appointment_record_form_inherit_products
 msgid "Products"
 msgstr "المنتجات"
@@ -583,6 +650,11 @@ msgid "Purchase Order"
 msgstr "أمر شراء"
 
 #. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_expense_record__purchase
+msgid "Purchase order"
+msgstr "أمر شراء"
+
+#. module: finance_manage
 #: model:ir.model,name:finance_manage.model_purchase_order_line
 msgid "Purchase Order Line"
 msgstr "بند أمر الشراء"
@@ -595,14 +667,14 @@ msgid "Purchase Orders"
 msgstr "أوامر الشراء"
 
 #. module: finance_manage
+#: model:ir.model,name:finance_manage.model_purchase_payment_wizard
+msgid "Purchase Payment Wizard"
+msgstr "مساعد الدفع"
+
+#. module: finance_manage
 #: model:ir.model,name:finance_manage.model_purchase_receive_wizard
 msgid "Purchase Receive & Payment Wizard"
 msgstr "معالج استلام ودفع الشراء"
-
-#. module: finance_manage
-#: model:ir.model.fields,field_description:finance_manage.field_expense_record__purchase
-msgid "Purchase order"
-msgstr "أمر شراء"
 
 #. module: finance_manage
 #: model:ir.model.fields,field_description:finance_manage.field_supplier_record__purchase_ids
@@ -679,7 +751,18 @@ msgid "Refused On"
 msgstr "رفض في"
 
 #. module: finance_manage
+#: model_terms:ir.ui.view,arch_db:finance_manage.view_purchase_order_form
+msgid "Register Payment"
+msgstr "تسجيل دفعة"
+
+#. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_purchase_payment_wizard__amount_remaining
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: finance_manage
 #: model:ir.model.fields,field_description:finance_manage.field_supplier_record__remaining_amount
+#: model:ir.model.fields,field_description:finance_manage.field_purchase_order_record__amount_remaining
 msgid "Remaining Amount"
 msgstr "المبلغ المتبقي"
 
@@ -717,6 +800,11 @@ msgid "Supplier list"
 msgstr "قائمة الموردين"
 
 #. module: finance_manage
+#: model:ir.model,name:finance_manage.model_supplier_record
+msgid "supplier list"
+msgstr "قائمة الموردين"
+
+#. module: finance_manage
 #: model_terms:ir.ui.view,arch_db:finance_manage.supplier_record_form
 msgid "Supplier name ...."
 msgstr "اسم المورد...."
@@ -735,6 +823,11 @@ msgstr "إجمالي مبلغ الطلبات"
 #: model:ir.model.fields,field_description:finance_manage.field_supplier_record__total_paid_amount
 msgid "Total Paid Amount"
 msgstr "إجمالي المبلغ المدفوع"
+
+#. module: finance_manage
+#: model:ir.model.fields,field_description:finance_manage.field_pricing_list__treatment
+msgid "treatments"
+msgstr "العلاجات"
 
 #. module: finance_manage
 #: model:ir.model.fields,field_description:finance_manage.field_expense_record__type
@@ -770,43 +863,3 @@ msgstr "صدّق بواسطة"
 #: model:ir.model.fields,field_description:finance_manage.field_expense_record__validated_date
 msgid "Validated On"
 msgstr "صدّق في"
-
-#. module: finance_manage
-#: model:ir.model.fields,field_description:finance_manage.field_pricing_list__category
-msgid "category"
-msgstr "الفئة"
-
-#. module: finance_manage
-#: model:ir.model,name:finance_manage.model_expense_record
-msgid "expense record list"
-msgstr "قائمة النفقات"
-
-#. module: finance_manage
-#: model:ir.model,name:finance_manage.model_expense_type_record
-msgid "expense type record"
-msgstr "نوع النفقة"
-
-#. module: finance_manage
-#: model:ir.model.fields,field_description:finance_manage.field_expense_record__name
-msgid "id"
-msgstr "المعرف"
-
-#. module: finance_manage
-#: model:ir.model,name:finance_manage.model_pricing_list
-msgid "pricing list of all treatment"
-msgstr "قائمة تسعير جميع العلاجات"
-
-#. module: finance_manage
-#: model:ir.model,name:finance_manage.model_product_record
-msgid "product list"
-msgstr "قائمة المنتجات"
-
-#. module: finance_manage
-#: model:ir.model,name:finance_manage.model_supplier_record
-msgid "supplier list"
-msgstr "قائمة الموردين"
-
-#. module: finance_manage
-#: model:ir.model.fields,field_description:finance_manage.field_pricing_list__treatment
-msgid "treatments"
-msgstr "العلاجات"

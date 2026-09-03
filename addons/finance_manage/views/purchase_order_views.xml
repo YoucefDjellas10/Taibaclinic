@@ -28,6 +28,11 @@
                        decoration-info="status == 'confirmed'"
                        decoration-danger="status == 'cancelled'"
                 />
+                <field name="payment_status" widget="badge" optional="show"
+                       decoration-success="payment_status == 'paid'"
+                       decoration-info="payment_status == 'partial'"
+                       decoration-warning="payment_status == 'unpaid'"/>
+                <field name="amount_remaining" optional="show"/>
                 <field name="currency" optional="hide"/>
             </list>
         </field>
@@ -69,10 +74,6 @@
                             type="object"
                             class="btn-danger"
                             invisible="status in ('received', 'cancelled')"/>
-                    <!--                    <button name="action_mark_as_paid" string="Mark as Paid"-->
-                    <!--                            type="object" class="btn-success"-->
-                    <!--                           invisible="status != 'received' or payment_status == 'paid'"/>-->
-
 
                     <field name="status" widget="statusbar"
                            statusbar_visible="draft,confirmed,received,cancelled"/>
@@ -108,15 +109,25 @@
                             </group>
                         </page>
                         <page string="Attachments">
-                            <field name="attachment_ids" widget="many2many_binary"
-                                   readonly="status in ('received', 'cancelled')"/>
+                            <!-- Toujours modifiable : une facture ou un bon de
+                                 livraison arrive souvent apres la reception. -->
+                            <field name="attachment_ids" widget="many2many_binary"/>
                         </page>
                         <page string="Payment">
+                            <header>
+                                <button name="action_register_payment"
+                                        string="Register Payment"
+                                        type="object"
+                                        class="btn-success"
+                                        invisible="status != 'received' or amount_remaining &lt;= 0"/>
+                            </header>
                             <group>
                                 <field name="payment_status" widget="badge"
                                        decoration-success="payment_status == 'paid'"
+                                       decoration-info="payment_status == 'partial'"
                                        decoration-warning="payment_status == 'unpaid'"/>
-                                <field name="paid_amount" invisible="payment_status == 'unpaid'"/>
+                                <field name="paid_amount"/>
+                                <field name="amount_remaining"/>
                                 <field name="payment_date" invisible="payment_status == 'unpaid'"/>
                                 <field name="paid_by" invisible="payment_status == 'unpaid'"/>
                             </group>

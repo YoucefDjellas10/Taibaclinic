@@ -10,6 +10,7 @@
         'views/laboratory_order_views.xml',
         'views/quotations_inherit_views.xml',
         'views/expense_inherit_views.xml',
+        'views/treatment_plan_inherit_views.xml',
         'views/doctor_dashboard_views.xml',
         'wizards/send_order_views.xml',
         'wizards/adjustment_stage_views.xml',

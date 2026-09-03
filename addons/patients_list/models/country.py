@@ -5,5 +5,5 @@ class CountryRecords(models.Model):
     _name = 'country.records'
     _description = 'Country Records'
 
-    name = fields.Char(string='Name')
+    name = fields.Char(string='Name', translate=True)
 

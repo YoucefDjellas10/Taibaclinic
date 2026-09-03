@@ -22,8 +22,9 @@ class ContactRecord(models.Model):
     ], string='Status', required=True, tracking=True)
     report = fields.Text(string='Report')
 
-    @api.model
-    def create(self, vals):
-        record = super().create(vals)
-        record.name = f"Contact-{record.id}"
-        return record
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for record in records:
+            record.name = f"Contact-{record.id}"
+        return records

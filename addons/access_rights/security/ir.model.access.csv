@@ -298,3 +298,5 @@ access_marketing_campaign_salesperson,Access marketing campaign for salesperson,
 access_lead_source_salesperson,Access lead source for salesperson,marketing_campaigns.model_lead_source,access_rights.group_salesperson,1,0,0,0
 access_ad_record_salesperson,Access ad record for salesperson,marketing_campaigns.model_ad_record,access_rights.group_salesperson,1,0,0,0
 access_campaign_deposit_salesperson,Access campaign deposit for salesperson,marketing_campaigns.model_campaign_deposit,access_rights.group_salesperson,1,0,0,0
+access_purchase_payment_wizard_admin,Access purchase_payment_wizard for admin,finance_manage.model_purchase_payment_wizard,access_rights.group_admin,1,1,1,1
+access_purchase_payment_wizard_ceo,Access purchase_payment_wizard for ceo,finance_manage.model_purchase_payment_wizard,access_rights.group_ceo,1,1,1,1

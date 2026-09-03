@@ -5,7 +5,7 @@ class Treatments(models.Model):
     _name = 'treatments'
     _description = 'treatments'
 
-    name = fields.Char(string='Treatment name')
+    name = fields.Char(string='Treatment name', translate=True)
     currency = fields.Many2one('res.currency',
                                string='Currency',
                                default=lambda self: self.env.ref('base.DZD'))

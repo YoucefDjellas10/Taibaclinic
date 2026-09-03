@@ -7,6 +7,10 @@
             <xpath expr="//field[@name='expiration_date']" position="after">
                 <field name="doctor"/>
             </xpath>
+            <!-- Meme champ sur les lignes : il vient du devis -->
+            <xpath expr="//field[@name='quotation_treatment_ids']/list/field[@name='treatment']" position="after">
+                <field name="doctor"/>
+            </xpath>
         </field>
     </record>
 

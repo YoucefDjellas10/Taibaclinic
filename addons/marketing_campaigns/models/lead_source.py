@@ -6,7 +6,7 @@ class LeadSource(models.Model):
     _description = 'Source des Leads'
     _order = 'name asc'
 
-    name = fields.Char(string='Source', required=True)
+    name = fields.Char(string='Source', required=True, translate=True)
     platform = fields.Selection([
         ('meta', 'Meta (Facebook / Instagram)'),
         ('google', 'Google Ads'),
@@ -18,7 +18,7 @@ class LeadSource(models.Model):
         ('email', 'Email'),
         ('other', 'Autre'),
     ], string='Plateforme', required=True)
-    description = fields.Text(string='Description')
+    description = fields.Text(string='Description', translate=True)
     active = fields.Boolean(string='Actif', default=True)
     color = fields.Integer(string='Couleur')
 

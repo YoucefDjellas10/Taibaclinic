@@ -1,0 +1,41 @@
+<odoo>
+    <record id="view_purchase_payment_wizard_form" model="ir.ui.view">
+        <field name="name">purchase.payment.wizard.form</field>
+        <field name="model">purchase.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Register Payment">
+                <group>
+                    <field name="order_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <group>
+                    <group>
+                        <field name="amount_total"/>
+                        <field name="amount_already_paid"/>
+                        <field name="amount_remaining"/>
+                    </group>
+                    <group>
+                        <field name="amount_to_pay" required="1"/>
+                        <field name="note" placeholder="Notes..."/>
+                    </group>
+                </group>
+
+                <div class="alert alert-info" role="alert">
+                    <i class="fa fa-info-circle"/>
+                    A partial payment is accepted: the remaining amount stays due.
+                    Stock is not updated, an expense is created for the entered amount.
+                </div>
+
+                <footer>
+                    <button name="action_confirm_payment"
+                            string="Confirm Payment"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

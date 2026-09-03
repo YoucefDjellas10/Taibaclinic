@@ -5,7 +5,7 @@ class ProductRecord(models.Model):
     _name = "product.record"
     _description = "product list"
 
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(string='Name', required=True, translate=True)
     remaining_qt = fields.Integer(string='Remaining Qt')
     min = fields.Integer(string='Minimum must be')
     purchase_ids = fields.Many2many('purchase.order.record')
@@ -35,4 +35,4 @@ class ProductCategory(models.Model):
     _name = "product.category.record"
     _description = "Product Category"
 
-    name = fields.Char(string='Category Name', required=True)
+    name = fields.Char(string='Category Name', required=True, translate=True)

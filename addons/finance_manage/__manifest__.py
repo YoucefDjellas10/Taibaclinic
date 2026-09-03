@@ -15,6 +15,7 @@
         "views/material_inventory_views.xml",
         "wizards/refuse_reason_wizard.xml",
         "wizards/purchase_receive_wizard.xml",
+        "wizards/purchase_payment_wizard.xml",
     ],
     'license': 'LGPL-3',
 }

@@ -6,25 +6,26 @@ class MaterialInventory(models.Model):
     _name = "material.inventory"
     _description = "Material Inventory"
 
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(string='Name', required=True, translate=True)
     reference = fields.Char(string='Reference', readonly=True)
     category = fields.Selection([
         ('raw', 'Raw Material'),
         ('equipment', 'Equipment'),
         ('other', 'Other'),
     ], string='Category', default='raw', required=True)
-    description = fields.Text(string='Description')
+    description = fields.Text(string='Description', translate=True)
     active = fields.Boolean(string='Active', default=True)
 
     price_history_ids = fields.One2many(
         'material.price.history', 'material_id', string='Price History'
     )
 
-    @api.model
-    def create(self, vals):
-        record = super().create(vals)
-        record.reference = f"MAT-{record.id}"
-        return record
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for record in records:
+            record.reference = f"MAT-{record.id}"
+        return records
 
 
 class MaterialPriceHistory(models.Model):

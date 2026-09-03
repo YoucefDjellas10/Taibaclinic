@@ -5,4 +5,4 @@ class MedicalHistory(models.Model):
     _name = 'medical.history'
     _description = 'Medical history of patients'
 
-    name = fields.Char(string='Name')
+    name = fields.Char(string='Name', translate=True)

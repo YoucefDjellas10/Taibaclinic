@@ -5,4 +5,4 @@ class InterestRecord(models.Model):
     _name = 'interest.record'
     _description = 'interest list'
 
-    name = fields.Char(string='Name')
+    name = fields.Char(string='Name', translate=True)

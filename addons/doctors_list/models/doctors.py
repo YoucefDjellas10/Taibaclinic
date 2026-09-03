@@ -77,15 +77,37 @@ class QuotationInherit(models.Model):
     category = fields.Many2one(string='category', related='doctor.category')
 
 
+class TreatmentPlanDealInherit(models.Model):
+    _inherit = 'treatment.plan'
+    doctor = fields.Many2one('doctors', string="Doctor")
+
+
 class TreatmentPlanInherit(models.Model):
     _inherit = 'treatment.plan.lines'
 
     appointment = fields.Many2one()
     treatment = fields.Many2one()
-    doctor = fields.Many2one(string="Doctor", related='appointment.doctor', required=True)
+    # Le medecin vient du rendez-vous s'il y en a un, sinon du plan de
+    # traitement. Un related ne sait pas arbitrer entre deux sources : d'ou le
+    # compute stocke, qui cree en plus la colonne dont le One2many
+    # doctors.treatments_lines a besoin.
+    doctor = fields.Many2one(
+        'doctors', string="Doctor",
+        compute='_compute_doctor', store=True, readonly=False, required=True)
     category = fields.Many2one(string='category', related='doctor.category', required=True)
 
     price = fields.Monetary(compute='price_calculate', readonly=False, store=True)
+
+    @api.depends('appointment', 'appointment.doctor', 'plan', 'plan.doctor')
+    def _compute_doctor(self):
+        for record in self:
+            if record.appointment and record.appointment.doctor:
+                record.doctor = record.appointment.doctor
+            elif record.plan and record.plan.doctor:
+                record.doctor = record.plan.doctor
+            else:
+                # ni rendez-vous ni plan renseigne : on garde la saisie manuelle
+                record.doctor = record.doctor
 
     @api.depends('category', 'treatment')
     def price_calculate(self):
@@ -130,10 +152,23 @@ class QuotationsTreatmentInherit(models.Model):
 
     quotation = fields.Many2one()
     treatment = fields.Many2one()
-    doctor = fields.Many2one(string="Doctor", related='quotation.doctor')
+    # Comme sur treatment.plan.lines : compute stocke plutot que related, pour
+    # avoir une vraie colonne et pouvoir corriger le medecin ligne par ligne.
+    doctor = fields.Many2one(
+        'doctors', string="Doctor",
+        compute='_compute_doctor', store=True, readonly=False)
     category = fields.Many2one(string='category', related='doctor.category')
 
     price = fields.Monetary(compute='price_calculate', readonly=False, store=True)
+
+    @api.depends('quotation', 'quotation.doctor')
+    def _compute_doctor(self):
+        for record in self:
+            if record.quotation and record.quotation.doctor:
+                record.doctor = record.quotation.doctor
+            else:
+                # devis sans medecin : on garde la saisie manuelle
+                record.doctor = record.doctor
 
     @api.depends('category', 'treatment')
     def price_calculate(self):

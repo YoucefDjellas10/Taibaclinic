@@ -6,4 +6,4 @@ class Teeth(models.Model):
     _description = 'teeth'
 
     name = fields.Char(string='tooth number')
-    description = fields.Char(string='Description')
+    description = fields.Char(string='Description', translate=True)

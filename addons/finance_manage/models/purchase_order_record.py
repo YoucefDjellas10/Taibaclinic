@@ -18,6 +18,7 @@ class PurchaseOrderRecord(models.Model):
     # ── Payment fields ─────────────────────────────────────────────
     payment_status = fields.Selection([
         ('unpaid', 'Unpaid'),
+        ('partial', 'Partially Paid'),
         ('paid', 'Paid'),
     ], string='Payment Status', default='unpaid', readonly=True)
 
@@ -28,6 +29,13 @@ class PurchaseOrderRecord(models.Model):
     )
     payment_date = fields.Date(string='Payment Date', readonly=True)
     paid_by = fields.Many2one('res.users', string='Paid By', readonly=True)
+
+    amount_remaining = fields.Monetary(
+        string='Remaining Amount',
+        currency_field='currency',
+        compute='_compute_amount_remaining',
+        store=True,
+    )
 
     # ── Main fields ────────────────────────────────────────────────
     supplier_id = fields.Many2one('supplier.record', string='Supplier', required=True)
@@ -78,11 +86,42 @@ class PurchaseOrderRecord(models.Model):
         for rec in self:
             rec.total = sum(rec.line_ids.mapped('subtotal'))
 
-    @api.model
-    def create(self, vals):
-        record = super().create(vals)
-        record.name = f"PO-{record.id}"
-        return record
+    @api.depends('total', 'paid_amount')
+    def _compute_amount_remaining(self):
+        for rec in self:
+            rec.amount_remaining = (rec.total or 0.0) - (rec.paid_amount or 0.0)
+
+    def register_payment(self, amount, note=None):
+        """Ajoute un versement : cumule le paye, ajuste le statut et cree la
+        depense. Le stock n'est pas touche, c'est le role de la reception."""
+        self.ensure_one()
+        new_paid = (self.paid_amount or 0.0) + amount
+        if new_paid >= self.total:
+            status = 'paid'
+        elif new_paid > 0:
+            status = 'partial'
+        else:
+            status = 'unpaid'
+        self.write({
+            'paid_amount': new_paid,
+            'payment_status': status,
+            'payment_date': fields.Date.today(),
+            'paid_by': self.env.uid,
+        })
+        self.env['expense.record'].create({
+            'type': 2,
+            'amount': amount,
+            'currency': self.currency.id,
+            'purchase': self.id,
+            'note': note or f"Payment for {self.name}",
+        })
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for record in records:
+            record.name = f"PO-{record.id}"
+        return records
 
     # ── Status actions ─────────────────────────────────────────────
     def confirme_action(self):
@@ -124,41 +163,32 @@ class PurchaseOrderRecord(models.Model):
                 product.remaining_qt += line.quantity
                 product.purchase_ids = [(4, record.id)]
 
-            vals = {
+            record.write({
                 'status': 'received',
                 'received_by': self.env.uid,
                 'reception_date': fields.Date.today(),
-            }
+            })
+            if is_paid and paid_amount:
+                record.register_payment(paid_amount)
 
-            if is_paid:
-                vals.update({
-                    'payment_status': 'paid',
-                    'paid_amount': paid_amount,
-                    'payment_date': fields.Date.today(),
-                    'paid_by': self.env.uid,
-                })
-            else:
-                vals['payment_status'] = 'unpaid'
-
-            record.write(vals)
-
-    def action_mark_as_paid(self):
-        """Opens wizard just for payment (order already received)."""
+    def action_register_payment(self):
+        """Ouvre le wizard de versement (commande deja receptionnee)."""
         self.ensure_one()
         if self.status != 'received':
-            raise UserError("Only received orders can be marked as paid.")
-        if self.payment_status == 'paid':
-            raise UserError(f"'{self.name}' is already paid.")
-        wizard = self.env['purchase.receive.wizard'].create({
+            raise UserError("Only received orders can be paid.")
+        if self.amount_remaining <= 0:
+            raise UserError(f"'{self.name}' is already fully paid.")
+        wizard = self.env['purchase.payment.wizard'].create({
             'order_id': self.id,
-            'amount': self.total,
-            'currency_id': self.currency.id,
-            'is_payment_only': True,
+            'amount_total': self.total,
+            'amount_already_paid': self.paid_amount,
+            'amount_remaining': self.amount_remaining,
+            'amount_to_pay': self.amount_remaining,
         })
         return {
             'type': 'ir.actions.act_window',
-            'name': 'Mark as Paid',
-            'res_model': 'purchase.receive.wizard',
+            'name': 'Register Payment',
+            'res_model': 'purchase.payment.wizard',
             'res_id': wizard.id,
             'view_mode': 'form',
             'target': 'new',
