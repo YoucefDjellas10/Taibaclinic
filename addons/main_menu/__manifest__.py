@@ -1,6 +1,6 @@
 {
     "name": "Main Menu",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "summary": "Enhanced navigation module for Odoo Community Edition.",
     "description": """
         This module provides a centralized main menu for Odoo Community Edition, allowing users to quickly access core modules and enhance their workflow.

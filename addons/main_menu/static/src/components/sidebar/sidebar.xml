@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="main_menu.MainSidebar">
+        <div t-if="ui.isSmall and state.drawerOpen" class="o_main_sidebar_backdrop d-print-none" t-on-click="onCloseDrawer"/>
+        <aside
+            class="o_main_sidebar d-flex flex-column d-print-none"
+            t-att-class="{
+                'o_main_sidebar_collapsed': isCollapsed,
+                'o_main_sidebar_drawer': ui.isSmall,
+                'o_main_sidebar_drawer_open': ui.isSmall and state.drawerOpen
+            }"
+            aria-label="Applications">
+            <div class="o_main_sidebar_brand">
+                <span class="o_main_sidebar_logo">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7.5 3C5 3 3.5 5 3.5 7.5c0 2 .8 3.4 1.4 5 .5 1.4.7 3 .9 4.6.3 2.2.9 3.9 2 3.9 1.5 0 1.6-2.6 2.2-4.4.3-.9.9-1.6 2-1.6s1.7.7 2 1.6c.6 1.8.7 4.4 2.2 4.4 1.1 0 1.7-1.7 2-3.9.2-1.6.4-3.2.9-4.6.6-1.6 1.4-3 1.4-5C20.5 5 19 3 16.5 3c-1.9 0-2.9 1-4.5 1S9.4 3 7.5 3z"/>
+                    </svg>
+                </span>
+                <span class="o_main_sidebar_label text-truncate" t-esc="companyName"/>
+            </div>
+            <nav class="o_main_sidebar_apps">
+                <ul class="list-unstyled m-0">
+                    <li t-foreach="apps" t-as="app" t-key="app.id">
+                        <a
+                            class="o_main_sidebar_item"
+                            t-att-class="{ active: app.id === currentAppId }"
+                            t-att-href="getMenuItemHref(app)"
+                            t-att-data-menu-xmlid="app.xmlid"
+                            t-att-aria-label="app.name"
+                            t-att-aria-current="app.id === currentAppId ? 'page' : false"
+                            t-att-data-tooltip="isCollapsed ? app.name : false"
+                            data-tooltip-position="right"
+                            t-on-click.prevent="() => this.onClickApp(app)">
+                            <img class="o_main_sidebar_icon" t-att-src="app.webIconData or '/main_menu/static/src/img/default_icon.png'" alt=""/>
+                            <span class="o_main_sidebar_label text-truncate" t-esc="app.name"/>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="o_main_sidebar_footer">
+                <button
+                    type="button"
+                    class="o_main_sidebar_toggle"
+                    t-att-aria-label="toggleLabel"
+                    t-att-data-tooltip="isCollapsed ? toggleLabel : false"
+                    data-tooltip-position="right"
+                    t-on-click="onToggle">
+                    <i class="fa" t-att-class="toggleIcon" aria-hidden="true"/>
+                    <span class="o_main_sidebar_label" t-esc="toggleLabel"/>
+                </button>
+            </div>
+        </aside>
+    </t>
+</templates>

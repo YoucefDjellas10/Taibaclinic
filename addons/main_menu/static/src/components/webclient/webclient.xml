@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="main_menu.WebClient" t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='!state.fullscreen']" position="after">
+            <MainSidebar t-if="!state.fullscreen"/>
+        </xpath>
+    </t>
+</templates>

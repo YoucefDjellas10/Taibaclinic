@@ -5,6 +5,11 @@
             <attribute name="disabled">true</attribute>
             <attribute name="t-on-click">onClickMenu</attribute>
         </xpath>
+        <xpath expr="//a[hasclass('o_menu_toggle')]" position="after">
+            <button type="button" class="o_main_sidebar_navbar_toggle" title="Applications" aria-label="Applications" t-on-click="onToggleMainSidebar">
+                <i class="oi oi-apps" aria-hidden="true"/>
+            </button>
+        </xpath>
     </t>
     <t t-name="main_menu.NavBar.AppsMenu.Sidebar" t-inherit="web.NavBar.AppsMenu.Sidebar" t-inherit-mode="extension">
         <xpath expr="//a" position="attributes">

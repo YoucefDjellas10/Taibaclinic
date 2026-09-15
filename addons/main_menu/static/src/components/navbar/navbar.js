@@ -1,5 +1,6 @@
 import { patch } from "@web/core/utils/patch";
 import { NavBar } from "@web/webclient/navbar/navbar";
+import { toggleDrawer } from "@main_menu/components/sidebar/sidebar_store";
 
 patch(NavBar.prototype, {
     setup() {
@@ -9,5 +10,8 @@ patch(NavBar.prototype, {
     },
     onClickMenu() {
         this._onMenuClicked(this.menuApp);
+    },
+    onToggleMainSidebar() {
+        toggleDrawer();
     },
 });
