@@ -222,7 +222,7 @@
                                     <div class="pay_card_details">
                                         <span class="pay_detail_item">
                                             <i class="fa fa-clock-o"/>
-                                            <t t-esc="formatDateTime(pay.create_date)"/>
+                                            <t t-esc="formatDateTime(pay.payment_date || pay.create_date)"/>
                                         </span>
                                         <span class="pay_detail_item">
                                             <i class="fa fa-user-o"/>

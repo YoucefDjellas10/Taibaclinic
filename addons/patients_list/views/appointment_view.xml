@@ -102,7 +102,7 @@
                                     <field name="patient" optional="hide"/>
                                     <field name="appointment" optional="hide"/>
                                     <field name="create_uid"/>
-                                    <field name="create_date"/>
+                                    <field name="payment_date"/>
                                     <field name="currency" optional="hide"/>
                                     <field name="amount"/>
                                     <field name="note"/>

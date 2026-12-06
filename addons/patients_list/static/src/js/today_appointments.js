@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState, onWillStart } from "@odoo/owl";
+import { Component, useState, useRef, onWillStart } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 
@@ -10,6 +10,7 @@ export class TodayAppointmentsPage extends Component {
     setup() {
         this.orm    = useService("orm");
         this.action = useService("action");
+        this.dateInput = useRef("dateInput");
 
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -88,6 +89,30 @@ export class TodayAppointmentsPage extends Component {
         const d = new Date(this.state.currentDate);
         d.setDate(d.getDate() + 1);
         this.state.currentDate = d;
+        await this._loadAppointments();
+    }
+
+    // Valeur YYYY-MM-DD pour le champ calendrier
+    get currentDateValue() {
+        const d = this.state.currentDate;
+        return `${d.getFullYear()}-${this._pad(d.getMonth() + 1)}-${this._pad(d.getDate())}`;
+    }
+
+    openDatePicker() {
+        const input = this.dateInput.el;
+        if (!input) return;
+        if (typeof input.showPicker === "function") {
+            try { input.showPicker(); return; } catch (e) { /* repli ci-dessous */ }
+        }
+        input.focus();
+        input.click();
+    }
+
+    async onDatePicked(ev) {
+        const value = ev.target.value;   // "YYYY-MM-DD"
+        if (!value) return;
+        const [y, m, d] = value.split("-").map(Number);
+        this.state.currentDate = new Date(y, m - 1, d);
         await this._loadAppointments();
     }
 

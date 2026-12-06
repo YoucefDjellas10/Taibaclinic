@@ -13,6 +13,7 @@
                 </group>
                 <group string="Payment">
                     <field name="amount_to_pay"/>
+                    <field name="payment_date"/>
                 </group>
                 <footer>
                     <button name="action_confirm_payment"

@@ -91,10 +91,11 @@ class PurchaseOrderRecord(models.Model):
         for rec in self:
             rec.amount_remaining = (rec.total or 0.0) - (rec.paid_amount or 0.0)
 
-    def register_payment(self, amount, note=None):
+    def register_payment(self, amount, note=None, payment_date=None):
         """Ajoute un versement : cumule le paye, ajuste le statut et cree la
         depense. Le stock n'est pas touche, c'est le role de la reception."""
         self.ensure_one()
+        payment_date = payment_date or fields.Datetime.now()
         new_paid = (self.paid_amount or 0.0) + amount
         if new_paid >= self.total:
             status = 'paid'
@@ -105,12 +106,13 @@ class PurchaseOrderRecord(models.Model):
         self.write({
             'paid_amount': new_paid,
             'payment_status': status,
-            'payment_date': fields.Date.today(),
+            'payment_date': fields.Date.context_today(self, payment_date),
             'paid_by': self.env.uid,
         })
         self.env['expense.record'].create({
             'type': 2,
             'amount': amount,
+            'Date': payment_date,
             'currency': self.currency.id,
             'purchase': self.id,
             'note': note or f"Payment for {self.name}",

@@ -23,6 +23,14 @@ class PurchasePaymentWizard(models.TransientModel):
     amount_to_pay = fields.Monetary(string='Amount to Pay',
                                     currency_field='currency_id')
     note = fields.Text(string='Note')
+    payment_date = fields.Datetime(string='Payment Date', required=True,
+                                   default=fields.Datetime.now)
+
+    @api.constrains('payment_date')
+    def _check_payment_date(self):
+        for wizard in self:
+            if wizard.payment_date and wizard.payment_date.date() > fields.Datetime.now().date():
+                raise ValidationError("The payment date cannot be in the future.")
 
     @api.constrains('amount_to_pay')
     def _check_amount(self):
@@ -37,5 +45,6 @@ class PurchasePaymentWizard(models.TransientModel):
 
     def action_confirm_payment(self):
         self.ensure_one()
-        self.order_id.register_payment(self.amount_to_pay, note=self.note)
+        self.order_id.register_payment(self.amount_to_pay, note=self.note,
+                                         payment_date=self.payment_date)
         return {'type': 'ir.actions.act_window_close'}

@@ -29,6 +29,11 @@ class DeclarePaymentWizard(models.TransientModel):
         string='Amount to Pay',
         currency_field='currency_id',
     )
+    payment_date = fields.Datetime(
+        string='Payment Date',
+        required=True,
+        default=fields.Datetime.now,
+    )
     currency_id = fields.Many2one(
         'res.currency',
         related='order_id.currency_id',
@@ -45,6 +50,12 @@ class DeclarePaymentWizard(models.TransientModel):
                     f"Amount to pay ({wizard.amount_to_pay}) cannot exceed "
                     f"the remaining amount ({wizard.amount_remaining})."
                 )
+
+    @api.constrains('payment_date')
+    def _check_payment_date(self):
+        for wizard in self:
+            if wizard.payment_date and wizard.payment_date.date() > fields.Datetime.now().date():
+                raise ValidationError("The payment date cannot be in the future.")
 
     def action_confirm_payment(self):
         self.ensure_one()
@@ -68,7 +79,7 @@ class DeclarePaymentWizard(models.TransientModel):
         self.env['expense.record'].create({
             'type': 1,
             'amount': self.amount_to_pay,
-            'Date': fields.Datetime.now(),
+            'Date': self.payment_date or fields.Datetime.now(),
             'currency': order.currency_id.id,
             'lab_order': order.id,
         })

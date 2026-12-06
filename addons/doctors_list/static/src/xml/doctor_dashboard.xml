@@ -35,6 +35,30 @@
                         </button>
                     </t>
                 </div>
+
+                <div class="tdc_filters">
+                    <label class="tdc_filter">
+                        <span>Du</span>
+                        <input type="date" t-att-value="state.dateFrom" t-on-change="onDateFrom"/>
+                    </label>
+                    <label class="tdc_filter">
+                        <span>Au</span>
+                        <input type="date" t-att-value="state.dateTo" t-on-change="onDateTo"/>
+                    </label>
+                    <t t-if="state.data and state.data.is_manager">
+                        <label class="tdc_filter">
+                            <span>Medecin</span>
+                            <select t-on-change="onDoctorChange">
+                                <option value="0" t-att-selected="!state.doctorId">Tous les medecins</option>
+                                <t t-foreach="state.data.doctor_options" t-as="opt" t-key="opt.id">
+                                    <option t-att-value="opt.id" t-att-selected="state.doctorId === opt.id">
+                                        <t t-esc="opt.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </label>
+                    </t>
+                </div>
             </div>
 
             <!-- ══ LOADING ══ -->
@@ -60,7 +84,7 @@
                             <div class="tdc_stat_value tdc_color_teal tdc_value_big">
                                 <t t-esc="state.data.stats.total_appointments"/>
                             </div>
-                            <div class="tdc_stat_sub">ce mois</div>
+                            <div class="tdc_stat_sub">sur la periode</div>
                         </div>
                     </div>
 
@@ -69,11 +93,24 @@
                             <i class="fa fa-money"/>
                         </div>
                         <div class="tdc_stat_info">
-                            <div class="tdc_stat_label">CA Brut</div>
+                            <div class="tdc_stat_label">CA Facture</div>
                             <div class="tdc_stat_value tdc_color_amber">
                                 <t t-esc="fmt(state.data.stats.total_gross)"/>
                             </div>
-                            <div class="tdc_stat_sub">Labo : <t t-esc="fmt(state.data.stats.total_labo)"/></div>
+                            <div class="tdc_stat_sub">Reste a payer : <t t-esc="fmt(state.data.stats.total_remaining)"/></div>
+                        </div>
+                    </div>
+
+                    <div class="tdc_stat_card">
+                        <div class="tdc_stat_icon tdc_icon_teal">
+                            <i class="fa fa-credit-card"/>
+                        </div>
+                        <div class="tdc_stat_info">
+                            <div class="tdc_stat_label">Versements</div>
+                            <div class="tdc_stat_value tdc_color_teal">
+                                <t t-esc="fmt(state.data.stats.total_paid)"/>
+                            </div>
+                            <div class="tdc_stat_sub">Labo commande : <t t-esc="fmt(state.data.stats.total_labo)"/></div>
                         </div>
                     </div>
 
@@ -82,11 +119,11 @@
                             <i class="fa fa-bar-chart"/>
                         </div>
                         <div class="tdc_stat_info">
-                            <div class="tdc_stat_label">Revenu Net</div>
+                            <div class="tdc_stat_label">Base de calcul</div>
                             <div class="tdc_stat_value tdc_color_teal">
                                 <t t-esc="fmt(state.data.stats.total_net)"/>
                             </div>
-                            <div class="tdc_stat_sub">apres cout labo</div>
+                            <div class="tdc_stat_sub">versements - labo deduit (<t t-esc="fmt(state.data.stats.total_labo_deducted)"/>)</div>
                         </div>
                     </div>
 
@@ -145,7 +182,7 @@
                 <t t-if="state.data.doctors.length === 0">
                     <div class="tdc_empty">
                         <i class="fa fa-inbox fa-3x"/>
-                        <p>Aucun rendez-vous ce mois</p>
+                        <p>Aucun medecin a afficher</p>
                     </div>
                 </t>
 
@@ -154,7 +191,8 @@
                     <t t-foreach="state.data.doctors" t-as="doc" t-key="doc.id">
                         <div class="tdc_doc_card">
 
-                            <div class="tdc_doc_header">
+                            <div class="tdc_doc_header tdc_clickable" title="Voir les RDV"
+                                 t-on-click="() => this.openAppointments(doc)">
                                 <div class="tdc_doc_avatar">
                                     <t t-esc="initials(doc.name)"/>
                                 </div>
@@ -207,21 +245,41 @@
                                     <div class="tdc_fin_row">
                                         <span class="tdc_fin_label">
                                             <i class="fa fa-money"/>
-                                            CA Brut
+                                            CA Facture (RDV)
                                         </span>
                                         <span class="tdc_fin_val"><t t-esc="fmt(doc.gross_total)"/></span>
                                     </div>
                                     <div class="tdc_fin_row">
                                         <span class="tdc_fin_label">
-                                            <i class="fa fa-flask"/>
-                                            Cout Labo
+                                            <i class="fa fa-hourglass-half"/>
+                                            Reste a payer
                                         </span>
-                                        <span class="tdc_fin_val tdc_color_amber"><t t-esc="fmt(doc.labo_total)"/></span>
+                                        <span class="tdc_fin_val"><t t-esc="fmt(doc.remaining_total)"/></span>
+                                    </div>
+                                    <div class="tdc_fin_row">
+                                        <span class="tdc_fin_label">
+                                            <i class="fa fa-credit-card"/>
+                                            Versements encaisses
+                                        </span>
+                                        <span class="tdc_fin_val tdc_color_teal"><t t-esc="fmt(doc.paid_total)"/></span>
+                                    </div>
+                                    <div class="tdc_fin_row">
+                                        <span class="tdc_fin_label">
+                                            <i class="fa fa-flask"/>
+                                            Labo deduit
+                                        </span>
+                                        <span class="tdc_fin_val tdc_color_amber">
+                                            - <t t-esc="fmt(doc.labo_deducted)"/>
+                                        </span>
+                                    </div>
+                                    <div class="tdc_fin_row tdc_fin_sub">
+                                        <span class="tdc_fin_label">Labo commande sur la periode</span>
+                                        <span class="tdc_fin_val"><t t-esc="fmt(doc.labo_total)"/></span>
                                     </div>
                                     <div class="tdc_fin_row tdc_fin_row_net">
                                         <span class="tdc_fin_label tdc_color_teal">
                                             <i class="fa fa-bar-chart"/>
-                                            Revenu Net
+                                            Base de calcul
                                         </span>
                                         <span class="tdc_fin_val tdc_color_teal tdc_fin_val_lg"><t t-esc="fmt(doc.net_revenue)"/></span>
                                     </div>
@@ -258,10 +316,16 @@
                                 </div>
 
                                 <div class="tdc_doc_footer">
-                                    <span class="tdc_rdv_badge">
+                                    <button class="tdc_rdv_badge tdc_link_btn"
+                                            t-on-click="() => this.openPayments(doc)">
+                                        <i class="fa fa-credit-card"/>
+                                        Voir les versements
+                                    </button>
+                                    <button class="tdc_rdv_badge tdc_link_btn"
+                                            t-on-click="() => this.openAppointments(doc)">
                                         <i class="fa fa-calendar"/>
-                                        <t t-esc="doc.total_appointments"/> RDV au total
-                                    </span>
+                                        <t t-esc="doc.total_appointments"/> RDV - voir la liste
+                                    </button>
                                 </div>
 
                             </div>

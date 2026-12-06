@@ -445,7 +445,7 @@ class TaibaStats(models.AbstractModel):
         doctor_id = self._int(f.get('doctor_id'))
         patient_id = self._int(f.get('patient_id'))
 
-        paydom = self._dom_dt('create_date', dfrom, dto)
+        paydom = self._dom_dt('payment_date', dfrom, dto)
         if doctor_id:
             paydom.append(('doctor', '=', doctor_id))
         if patient_id:
@@ -472,8 +472,8 @@ class TaibaStats(models.AbstractModel):
         pay_m = {(m.year, m.month): 0.0 for m in months}
         exp_m = {(m.year, m.month): 0.0 for m in months}
         for p in pays:
-            if p.create_date and (p.create_date.year, p.create_date.month) in pay_m:
-                pay_m[(p.create_date.year, p.create_date.month)] += p.amount
+            if p.payment_date and (p.payment_date.year, p.payment_date.month) in pay_m:
+                pay_m[(p.payment_date.year, p.payment_date.month)] += p.amount
         for e in exps:
             if e.Date and (e.Date.year, e.Date.month) in exp_m:
                 exp_m[(e.Date.year, e.Date.month)] += e.amount

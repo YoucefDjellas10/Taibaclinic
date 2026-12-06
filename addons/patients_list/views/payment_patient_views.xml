@@ -9,6 +9,7 @@
                         <field name="name"/>
                         <field name="patient"/>
                         <field name="appointment"/>
+                        <field name="payment_date" required="1"/>
 <!--                        <field name="doctor"/>-->
                         <field name="currency" invisible="1"/>
                         <field name="amount"/>
@@ -25,7 +26,8 @@
             <list>
                 <field name="appointment" optional="hide"/>
                 <field name="create_uid"/>
-                <field name="create_date"/>
+                <field name="payment_date"/>
+                <field name="create_date" string="Entered On" optional="hide"/>
                 <field name="patient"/>
 <!--                <field name="doctor" optional="hide"/>-->
                 <field name="currency" optional="hide"/>

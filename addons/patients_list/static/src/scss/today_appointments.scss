@@ -476,3 +476,30 @@
 
 /* Supprimer l'ancien placeholder */
 .tap_today_placeholder { display: none; }
+
+// ── Choix de la date (calendrier) dans le footer ──────────────────────────
+.tap_date_picker {
+    position: relative;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+.tap_date_picker:hover {
+    background: rgba(20, 184, 166, 0.10);
+}
+.tap_date_caret {
+    margin-left: 6px;
+    opacity: 0.7;
+}
+.tap_date_input {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
+    padding: 0;
+}

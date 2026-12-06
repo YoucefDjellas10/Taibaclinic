@@ -187,9 +187,17 @@
                         </button>
 
                         <div class="tap_footer_center">
-                            <span class="tap_footer_date">
+                            <span class="tap_footer_date tap_date_picker"
+                                  title="Choose a date"
+                                  t-on-click="openDatePicker">
                                 <i class="fa fa-calendar"/>
                                 <t t-esc="dateSubtitle"/>
+                                <i class="fa fa-caret-down tap_date_caret"/>
+                                <input type="date"
+                                       class="tap_date_input"
+                                       t-ref="dateInput"
+                                       t-att-value="currentDateValue"
+                                       t-on-change="onDatePicked"/>
                             </span>
                             <t t-if="!isToday">
                                 <button class="tap_today_btn" t-on-click="goToToday">

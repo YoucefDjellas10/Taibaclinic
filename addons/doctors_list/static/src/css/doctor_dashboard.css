@@ -481,3 +481,30 @@
     .tdc_body       { padding: 0 60px 60px; }
     .tdc_header     { padding: 40px 60px 64px; }
 }
+
+/* ---- Filtres periode / medecin ---- */
+.tdc_filters {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; align-items: center;
+    margin-top: 12px; position: relative; z-index: 1;
+}
+.tdc_filter {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px; padding: 6px 12px;
+    color: #fff; font-size: 13px; font-weight: 600; margin: 0;
+}
+.tdc_filter input, .tdc_filter select {
+    background: #fff; color: #0d3b4f;
+    border: none; border-radius: 6px;
+    padding: 4px 8px; font-size: 13px;
+}
+.tdc_clickable { cursor: pointer; }
+.tdc_clickable:hover .tdc_doc_name { text-decoration: underline; }
+.tdc_doc_footer { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.tdc_link_btn { cursor: pointer; }
+.tdc_link_btn:hover { background: #c9eaf3; }
+.tdc_fin_sub .tdc_fin_label, .tdc_fin_sub .tdc_fin_val {
+    font-size: 11px; color: #8a97a8; font-weight: 500;
+}

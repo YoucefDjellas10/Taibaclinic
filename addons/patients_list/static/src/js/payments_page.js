@@ -110,17 +110,17 @@ export class PaymentsPage extends Component {
         try {
             const domain = [];
             if (this.state.dateFrom) {
-                domain.push(["create_date", ">=", this.state.dateFrom + " 00:00:00"]);
+                domain.push(["payment_date", ">=", this.state.dateFrom + " 00:00:00"]);
             }
             if (this.state.dateTo) {
-                domain.push(["create_date", "<=", this.state.dateTo + " 23:59:59"]);
+                domain.push(["payment_date", "<=", this.state.dateTo + " 23:59:59"]);
             }
             this.state.payments = await this.orm.searchRead(
                 "patient.payment",
                 domain,
                 ["id", "name", "patient", "appointment", "amount", "note",
-                 "create_uid", "create_date"],
-                { order: "create_date desc" }
+                 "create_uid", "create_date", "payment_date"],
+                { order: "payment_date desc, id desc" }
             );
         } catch (e) {
             console.error("PaymentsPage: chargement impossible", e);
